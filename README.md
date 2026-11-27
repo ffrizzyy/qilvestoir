@@ -6,6 +6,7 @@ A free, local-first PDF converter with a drag-and-drop browser page. Turn PDFs i
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555)
 ![Privacy](https://img.shields.io/badge/privacy-100%25%20local-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+[![CI](https://github.com/ffrizzyy/pdf-converter/actions/workflows/ci.yml/badge.svg)](https://github.com/ffrizzyy/pdf-converter/actions/workflows/ci.yml)
 
 No account. No API keys. No telemetry. The server binds to `127.0.0.1` only, and the page has no external assets.
 
@@ -149,8 +150,14 @@ PDF-Converter/
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
+├── tests/
+│   └── test_core.py
 └── .github/
     ├── ISSUE_TEMPLATE/
+    ├── workflows/
+    │   └── ci.yml
+    ├── CODEOWNERS
+    ├── dependabot.yml
     └── pull_request_template.md
 ```
 

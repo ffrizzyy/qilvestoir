@@ -21,7 +21,13 @@ pip install -r requirements.txt
 python pdf_converter_app.py
 ```
 
-The app opens at <http://127.0.0.1:8765>. There is no build step and no test suite yet; test by hand with a representative PDF and, if relevant, a scanned page and a photo.
+The app opens at <http://127.0.0.1:8765>. There is no build step. Run the automated tests with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Also test by hand with a representative PDF and, if relevant, a scanned page and a photo.
 
 ## Guidelines
 
@@ -36,9 +42,10 @@ The app opens at <http://127.0.0.1:8765>. There is no build step and no test sui
 
 1. Fork the repo and create a branch: `fix/date-detection` or `feat/rotate-pages`.
 2. Make one focused change. Describe the before/after behaviour in the PR.
-3. Confirm the app still starts and all three tabs work.
-4. Include the exact command you used to test, and the kind of PDF you tested with.
-5. Link the issue the PR closes, if any.
+3. Run `python -m unittest discover -s tests -v`.
+4. Confirm the app still starts and all three tabs work.
+5. Include the exact command you used to test, and the kind of PDF you tested with.
+6. Link the issue the PR closes, if any.
 
 Small, focused PRs are reviewed fastest. Please do not reformat unrelated code.
 

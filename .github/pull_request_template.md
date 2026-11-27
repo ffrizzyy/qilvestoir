@@ -18,6 +18,7 @@ Exact steps and the kind of file used, e.g.:
 
 ## Checklist
 
+- [ ] `python -m unittest discover -s tests -v` passes.
 - [ ] The app still starts and all three tabs work.
 - [ ] Optional features still degrade gracefully (no `pdf2docx`, no OCR, no Ollama).
 - [ ] No new network calls, telemetry, or uploads were added.
