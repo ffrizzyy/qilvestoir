@@ -1,0 +1,58 @@
+name: Feature request
+description: Suggest an improvement or a new conversion.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please keep the local-first rule in mind: no cloud services, no telemetry, no accounts.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the real workflow that is blocked today.
+      placeholder: "I get 200-page scanned invoices and need one row per invoice."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      description: Existing tools, workarounds, or a different approach.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - PDF → Excel
+        - PDF → Word
+        - PDF → JPEG
+        - OCR
+        - Date handling
+        - UI / preview
+        - Setup / install
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and discussions first.
+          required: true
+        - label: This feature can work fully offline (or uses a local service only).
+          required: true

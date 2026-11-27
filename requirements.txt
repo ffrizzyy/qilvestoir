@@ -1,0 +1,13 @@
+# Core — required for the app to start (PDF -> Excel and the preview)
+pdfplumber>=0.11
+openpyxl>=3.1
+
+# Word output (also required by the built-in text-only fallback)
+python-docx>=1.1
+
+# Optional — PDF -> Word with the best layout, tables and images
+# If this fails to install, the app falls back to the basic converter.
+pdf2docx>=0.5.8
+
+# Optional — OCR for scanned PDFs and photos (Python 3.10-3.12 recommended)
+rapidocr-onnxruntime>=1.3
