@@ -8,6 +8,7 @@ python-docx>=1.2.0
 python-pptx>=1.0
 reportlab>=4.0
 img2pdf>=0.5
+pikepdf>=10.13.0.post1,<10.14; sys_platform == "darwin" and platform_machine == "x86_64"
 Pillow>=10.0
 
 # PDF rendering and page tools
