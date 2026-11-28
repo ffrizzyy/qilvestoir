@@ -54,12 +54,15 @@ jobs:
       - name: Build package
         run: pyinstaller --noconfirm --clean packaging/qilvestoir.spec
 
+      - name: Smoke test package
+        run: python packaging/smoke_test.py
+
       - name: Create macOS disk image
         if: runner.os == 'macOS'
         run: hdiutil create -volname Qilvestoir -srcfolder dist/Qilvestoir.app -ov -format UDZO "${{ matrix.path }}"
 
       - name: Upload package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.path }}
