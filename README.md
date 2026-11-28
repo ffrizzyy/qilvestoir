@@ -51,7 +51,7 @@ Extras:
 
 ### Packaged app
 
-Download the **Qilvestoir-windows** artifact for `Qilvestoir.exe`, or the **Qilvestoir-macos-apple-silicon** artifact for an Apple Silicon Mac. No Python install is needed. The macOS build is unsigned, so use **right-click → Open** if Gatekeeper blocks the first launch.
+Download the **Qilvestoir-windows** artifact for `Qilvestoir.exe`, or the **Qilvestoir-macos-apple-silicon** artifact for an Apple Silicon Mac. No Python install is needed. Closing the last app tab or using **Quit** stops the background process. The macOS build is unsigned, so use **right-click → Open** if Gatekeeper blocks the first launch.
 
 ### Windows
 
@@ -77,7 +77,7 @@ pip install -r requirements-optional.txt  # recommended when wheels are availabl
 python pdf_converter_app.py
 ```
 
-Then open <http://127.0.0.1:8765>. Close the terminal (or press `Ctrl+C`) to stop the app.
+Then open <http://127.0.0.1:8765>. Close the last app tab, use **Quit**, or press `Ctrl+C` to stop the app.
 
 ### Requirements
 

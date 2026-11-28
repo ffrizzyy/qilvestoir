@@ -24,7 +24,7 @@ HOW PDF -> EXCEL WORKS (tries in this order)
     + Optional button: re-read with a local AI model (Ollama) for hard cases.
     + You can edit every cell in the preview before downloading.
 """
-import csv, html, io, json, os, re, shutil, sys, tempfile, threading, urllib.request, webbrowser, zipfile
+import csv, html, io, json, os, re, shutil, sys, tempfile, threading, time, urllib.request, webbrowser, zipfile
 from collections import Counter
 from datetime import datetime
 from email.parser import BytesParser
@@ -35,6 +35,7 @@ from urllib.parse import quote, unquote
 
 PORT = int(os.environ.get("PORT", 8765))
 OLLAMA = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
+TAB_CLOSE_GRACE_SECONDS = 2
 IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff")
 PDF_MIME = "application/pdf"
 DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -1154,7 +1155,9 @@ html[data-theme="dark"] .brand-svg-dark{opacity:1;transform:scale(1)}
 .privacy-pill .icon{width:15px;height:15px;color:var(--success)}
 .privacy-pill strong{font-weight:600}
 .topbar-actions{display:flex;align-items:center;gap:8px}
-.theme-toggle{position:relative;width:38px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--muted);backdrop-filter:blur(18px) saturate(150%)}
+.closed-card{min-height:100vh;display:grid;place-content:center;justify-items:center;padding:24px;text-align:center}
+.closed-card h1{margin:0;font-size:36px}.closed-card p{margin:10px 0 0;color:var(--muted)}
+.theme-toggle,.quit-toggle{position:relative;width:38px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--muted);backdrop-filter:blur(18px) saturate(150%)}
 .theme-toggle .icon{grid-area:1/1;width:17px;height:17px;transition:opacity var(--theme-duration) var(--ease-out),transform var(--theme-duration) var(--ease-out)}
 .theme-toggle .sun{opacity:0;transform:rotate(-24deg) scale(.82)}
 html[data-theme="dark"] .theme-toggle .moon{opacity:0;transform:rotate(24deg) scale(.82)}
@@ -1255,7 +1258,7 @@ td.x{color:var(--muted);cursor:pointer}
 @media(hover:hover) and (pointer:fine){
   .tool-button:hover{background:color-mix(in srgb,var(--text) 5%,transparent)}
   .tool-button[aria-current="true"]:hover{background:color-mix(in srgb,var(--accent) 18%,var(--surface-solid))}
-  .icon-button:hover,.theme-toggle:hover{background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--text)}
+  .icon-button:hover,.theme-toggle:hover,.quit-toggle:hover{background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--text)}
   .icon-button.danger:hover{background:var(--danger-soft);color:var(--danger)}
   .primary:hover{background:var(--primary-hover)}
   .secondary:hover{border-color:var(--line-strong);background:color-mix(in srgb,var(--text) 4%,var(--surface-solid))}
@@ -1294,7 +1297,7 @@ td.x{color:var(--muted);cursor:pointer}
   .brand-tagline{display:none}
   .brand-mark,.brand-svg{width:42px;height:42px}
   .brand-name{font-size:19px}
-  .topbar{gap:12px}.topbar-actions{gap:6px}.theme-toggle{width:34px;height:34px}
+  .topbar{gap:12px}.topbar-actions{gap:6px}.theme-toggle,.quit-toggle{width:34px;height:34px}
 }
 html.theme-changing,html.theme-changing *,html.theme-changing *::before,html.theme-changing *::after{
   transition-property:color,background-color,border-color,box-shadow,outline-color,fill,stroke,opacity,transform;
@@ -1330,6 +1333,7 @@ html.theme-changing,html.theme-changing *,html.theme-changing *::before,html.the
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10M5.6 5.6a9 9 0 1 0 12.8 0"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
@@ -1349,6 +1353,7 @@ html.theme-changing,html.theme-changing *,html.theme-changing *::before,html.the
     <div class="topbar-actions">
       <button type="button" class="icon-button theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"></use></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"></use></svg></button>
       <div class="privacy-pill" aria-label="Private: files stay on this device"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg><strong>Private</strong></div>
+      <button type="button" class="icon-button quit-toggle" id="quitButton" aria-label="Quit Qilvestoir" title="Quit Qilvestoir"><svg class="icon" aria-hidden="true"><use href="#i-power"></use></svg></button>
     </div>
   </header>
   <div class="layout">
@@ -1606,7 +1611,16 @@ document.addEventListener("pointerdown",()=>document.body.dataset.input="pointer
 $("#chooseFiles").onclick=()=>fileInput.click();dropzone.onclick=event=>{if(!event.target.closest("button"))fileInput.click()};
 fileInput.onchange=()=>{addFiles(fileInput.files);fileInput.value=""};
 let dragDepth=0;dropzone.addEventListener("dragenter",event=>{event.preventDefault();dragDepth++;dropzone.classList.add("over")});dropzone.addEventListener("dragover",event=>event.preventDefault());dropzone.addEventListener("dragleave",()=>{dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)dropzone.classList.remove("over")});dropzone.addEventListener("drop",event=>{event.preventDefault();dragDepth=0;dropzone.classList.remove("over");addFiles(event.dataTransfer.files)});
-$("#runButton").onclick=runTool;$("#cancelButton").onclick=()=>controller?.abort();$("#startOverTable").onclick=resetWorkspace;$("#startOverFile").onclick=resetWorkspace;$("#downloadTable").onclick=downloadTable;$("#aiButton").onclick=rereadWithAi;
+const appEvents=new EventSource("/api/events");
+async function quitApp(){
+  if(busy){setStatus("Finish or cancel the current conversion before quitting.","error");return}
+  if(!confirm("Quit Qilvestoir?"))return;
+  $("#quitButton").disabled=true;
+  try{await fetch("/api/quit",{method:"POST",headers:{"X-Qilvestoir-Quit":"1"}})}catch(e){}
+  appEvents.close();
+  document.body.innerHTML='<main class="closed-card"><h1>Lamp out.</h1><p>Qilvestoir has stopped. You can close this tab.</p></main>';
+}
+$("#runButton").onclick=runTool;$("#cancelButton").onclick=()=>controller?.abort();$("#startOverTable").onclick=resetWorkspace;$("#startOverFile").onclick=resetWorkspace;$("#downloadTable").onclick=downloadTable;$("#aiButton").onclick=rereadWithAi;$("#quitButton").onclick=quitApp;
 window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(TOOLS[id]&&id!==currentTool)setTool(id)});
 fetch("/api/status").then(response=>response.json()).then(status=>{const models=status.ollama||[];if(models.length){const select=$("#model");select.innerHTML="";models.forEach(name=>select.append(new Option(name,name)));select.hidden=false;$("#aiButton").hidden=false}else $("#aiHint").textContent="Ollama not running";}).catch(()=>{});
 const initial=location.hash.slice(1);setTool(TOOLS[initial]?initial:"xlsx");
@@ -1614,6 +1628,54 @@ const initial=location.hash.slice(1);setTool(TOOLS[initial]?initial:"xlsx");
 </body>
 </html>
 """
+
+
+class AppServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.viewers = 0
+        self.stopping = False
+        self._viewer_lock = threading.Lock()
+        self._close_timer = None
+
+    def viewer_connected(self):
+        with self._viewer_lock:
+            if self.stopping:
+                return False
+            self.viewers += 1
+            if self._close_timer is not None:
+                self._close_timer.cancel()
+                self._close_timer = None
+            return True
+
+    def viewer_disconnected(self):
+        with self._viewer_lock:
+            self.viewers -= 1
+            if self.viewers or self.stopping:
+                return
+            self._close_timer = threading.Timer(TAB_CLOSE_GRACE_SECONDS, self._stop_if_unused)
+            self._close_timer.daemon = True
+            self._close_timer.start()
+
+    def _stop_if_unused(self):
+        with self._viewer_lock:
+            self._close_timer = None
+            if self.viewers or self.stopping:
+                return
+            self.stopping = True
+        self.shutdown()
+
+    def stop(self):
+        with self._viewer_lock:
+            if self.stopping:
+                return
+            self.stopping = True
+            if self._close_timer is not None:
+                self._close_timer.cancel()
+                self._close_timer = None
+        threading.Thread(target=self.shutdown, daemon=True).start()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -1646,15 +1708,38 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/":
-            self._send(200, PAGE.encode(), "text/html; charset=utf-8")
+            self._send(200, PAGE.encode(), "text/html; charset=utf-8", {"Cache-Control": "no-store"})
         elif self.path == "/api/status":
             self._json({"ollama": ollama_models()})
+        elif self.path == "/api/events":
+            if not self.server.viewer_connected():
+                self._json({"error": "Qilvestoir is stopping"}, 503)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            try:
+                while not self.server.stopping:
+                    self.wfile.write(b": keepalive\n\n")
+                    self.wfile.flush()
+                    time.sleep(1)
+            except OSError:
+                pass
+            finally:
+                self.server.viewer_disconnected()
         else:
             self._send(404, b"not found", "text/plain")
 
     def do_POST(self):
         try:
-            if self.path == "/api/convert":
+            if self.path == "/api/quit":
+                if self.headers.get("X-Qilvestoir-Quit") != "1":
+                    self._json({"error": "Quit request rejected"}, 403)
+                else:
+                    self._json({"stopping": True})
+                    self.server.stop()
+            elif self.path == "/api/convert":
                 name = safe_filename(self.headers.get("X-Filename", "upload.pdf"))
                 self._json(convert(self._body(), name))
             elif self.path == "/api/docx":
@@ -1748,17 +1833,22 @@ def main():
         sys.exit("Missing packages. Run:  pip install -r requirements.txt")
     url = f"http://127.0.0.1:{PORT}"
     try:
-        srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)  # local only
+        srv = AppServer(("127.0.0.1", PORT), Handler)  # local only
     except OSError:  # already running: just open the existing page
         print(f"Already running at {url}; opening it.")
-        webbrowser.open(url)
+        if os.environ.get("QILVESTOIR_NO_BROWSER") != "1":
+            webbrowser.open(url)
         return
     print(f"Qilvestoir is running at {url}  (Ctrl+C to stop)")
-    threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+    if os.environ.get("QILVESTOIR_NO_BROWSER") != "1":
+        threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
         pass
+    finally:
+        srv.stop()
+        srv.server_close()
     print("Lamp out. Nothing was kept.")
 
 
