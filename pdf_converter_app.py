@@ -1116,7 +1116,7 @@ PAGE = r"""<!doctype html>
   --accent-soft:#f1e7d5;--primary:#8c2f39;--primary-hover:#76242d;--focus:#8c2f39;--danger:#8c2f39;--danger-soft:#f8e7e7;
   --success:#3f6b4f;--success-soft:#e9f1ea;
   --shadow:0 24px 70px rgba(27,37,64,.10),0 2px 10px rgba(27,37,64,.04);
-  --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--theme-duration:180ms
 }
 html[data-theme="dark"]{
   --bg:#1b2540;--surface:rgba(244,237,224,.06);--surface-solid:#222f4d;--text:#f4ede0;--muted:#b8b0a2;
@@ -1142,8 +1142,11 @@ button:not(:disabled):active,a:active{transform:scale(.97)}
 .app-shell{max-width:1440px;margin:0 auto;padding:22px clamp(14px,2.5vw,34px) 40px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px;padding:0 4px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand-mark{display:grid;place-items:center;width:48px;height:48px;flex:none}
-.brand-svg{display:block;width:48px;height:48px}
+.brand-mark{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:none}
+.brand-svg{display:block;grid-area:1/1;width:48px;height:48px;transition:opacity var(--theme-duration) var(--ease-out),transform var(--theme-duration) var(--ease-out)}
+.brand-svg-dark{opacity:0;transform:scale(.96)}
+html[data-theme="dark"] .brand-svg-light{opacity:0;transform:scale(.96)}
+html[data-theme="dark"] .brand-svg-dark{opacity:1;transform:scale(1)}
 .brand-name{display:block;font:600 21px/1.15 Georgia,"Times New Roman",serif;letter-spacing:.025em}
 .brand-tagline{display:block;margin-top:3px;color:var(--muted);font:italic 11.5px/1.3 Georgia,"Times New Roman",serif}
 .privacy-pill{display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;
@@ -1151,13 +1154,11 @@ button:not(:disabled):active,a:active{transform:scale(.97)}
 .privacy-pill .icon{width:15px;height:15px;color:var(--success)}
 .privacy-pill strong{font-weight:600}
 .topbar-actions{display:flex;align-items:center;gap:8px}
-.theme-toggle{width:38px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--muted);backdrop-filter:blur(18px) saturate(150%)}
-.theme-toggle .icon{width:17px;height:17px}
-.theme-toggle .sun,.brand-svg-dark{display:none}
-html[data-theme="dark"] .theme-toggle .moon{display:none}
-html[data-theme="dark"] .theme-toggle .sun{display:block}
-html[data-theme="dark"] .brand-svg-light{display:none}
-html[data-theme="dark"] .brand-svg-dark{display:block}
+.theme-toggle{position:relative;width:38px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--muted);backdrop-filter:blur(18px) saturate(150%)}
+.theme-toggle .icon{grid-area:1/1;width:17px;height:17px;transition:opacity var(--theme-duration) var(--ease-out),transform var(--theme-duration) var(--ease-out)}
+.theme-toggle .sun{opacity:0;transform:rotate(-24deg) scale(.82)}
+html[data-theme="dark"] .theme-toggle .moon{opacity:0;transform:rotate(24deg) scale(.82)}
+html[data-theme="dark"] .theme-toggle .sun{opacity:1;transform:rotate(0) scale(1)}
 .layout{display:grid;grid-template-columns:282px minmax(0,1fr);gap:20px;align-items:start}
 .sidebar{position:sticky;top:22px;max-height:calc(100vh - 44px);overflow:auto;padding:15px 12px 12px;border:1px solid var(--line);
   border-radius:24px;background:var(--surface);backdrop-filter:blur(24px) saturate(160%);box-shadow:var(--shadow);scrollbar-width:thin}
@@ -1295,6 +1296,10 @@ td.x{color:var(--muted);cursor:pointer}
   .brand-name{font-size:19px}
   .topbar{gap:12px}.topbar-actions{gap:6px}.theme-toggle{width:34px;height:34px}
 }
+html.theme-changing,html.theme-changing *,html.theme-changing *::before,html.theme-changing *::after{
+  transition-property:color,background-color,border-color,box-shadow,outline-color,fill,stroke,opacity,transform;
+  transition-duration:var(--theme-duration);transition-timing-function:var(--ease-out)
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}
   .progress-bar{width:100%;opacity:.55;transform:none}
@@ -1400,14 +1405,19 @@ td.x{color:var(--muted);cursor:pointer}
 <script>
 const $=selector=>document.querySelector(selector);
 const themeToggle=$("#themeToggle");
-function setTheme(theme){
-  document.documentElement.dataset.theme=theme;
+let themeTimer;
+function setTheme(theme,animate=true){
+  const root=document.documentElement,duration=parseFloat(getComputedStyle(root).getPropertyValue("--theme-duration"))||0;
+  clearTimeout(themeTimer);
+  root.classList.toggle("theme-changing",animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if(root.classList.contains("theme-changing"))themeTimer=setTimeout(()=>root.classList.remove("theme-changing"),duration);
+  root.dataset.theme=theme;
   const dark=theme==="dark",label=dark?"Switch to light mode":"Switch to dark mode";
   themeToggle.setAttribute("aria-label",label);themeToggle.setAttribute("aria-pressed",String(dark));themeToggle.title=label;
   try{localStorage.setItem("qilvestoir-theme",theme)}catch(e){}
 }
 themeToggle.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
-setTheme(document.documentElement.dataset.theme||"light");
+setTheme(document.documentElement.dataset.theme||"light",false);
 const GROUPS=[
   {id:"from-pdf",label:"Convert from PDF"},
   {id:"create-pdf",label:"Create PDF"},

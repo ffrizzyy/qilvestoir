@@ -49,6 +49,10 @@ Extras:
 
 ## Quick start
 
+### Packaged app
+
+Download the **Qilvestoir-windows** artifact for `Qilvestoir.exe`, or **Qilvestoir-macos** for `Qilvestoir-macOS.dmg`. No Python install is needed. The macOS build is unsigned, so use **right-click → Open** if Gatekeeper blocks the first launch.
+
 ### Windows
 
 1. Install [Python 3.12](https://www.python.org/downloads/windows/) and tick **“Add python.exe to PATH”**.
@@ -87,6 +91,15 @@ Then open <http://127.0.0.1:8765>. Close the terminal (or press `Ctrl+C`) to sto
 pip install -r requirements.txt
 pip install -r requirements-optional.txt
 ```
+
+### Build packages
+
+```bash
+python -m pip install -r requirements-build.txt
+pyinstaller --noconfirm packaging/qilvestoir.spec
+```
+
+Windows produces `dist/Qilvestoir.exe`; macOS produces `dist/Qilvestoir.app`. The **Package** GitHub Actions workflow builds both platforms and also wraps the macOS app in a DMG.
 
 ---
 

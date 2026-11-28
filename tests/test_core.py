@@ -374,6 +374,8 @@ class HttpTests(unittest.TestCase):
         self.assertIn("PDF to PowerPoint", body)
         self.assertIn('<meta name="color-scheme" content="light dark">', body)
         self.assertIn('id="themeToggle"', body)
+        self.assertIn("theme-changing", body)
+        self.assertIn("--theme-duration", body)
         self.assertIn('html[data-theme="dark"]', body)
         self.assertIn("data:image/svg+xml;base64,", body)
         self.assertIn("#f4ede0", body)
