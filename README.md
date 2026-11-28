@@ -51,7 +51,7 @@ Extras:
 
 ### Packaged app
 
-Download the **Qilvestoir-windows** artifact for `Qilvestoir.exe`, or the **Qilvestoir-macos-intel** / **Qilvestoir-macos-apple-silicon** artifact for your Mac. No Python install is needed. The macOS builds are unsigned, so use **right-click → Open** if Gatekeeper blocks the first launch.
+Download the **Qilvestoir-windows** artifact for `Qilvestoir.exe`, or the **Qilvestoir-macos-apple-silicon** artifact for an Apple Silicon Mac. No Python install is needed. The macOS build is unsigned, so use **right-click → Open** if Gatekeeper blocks the first launch.
 
 ### Windows
 
