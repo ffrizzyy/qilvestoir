@@ -1,7 +1,9 @@
 import csv
+import http.client
 import io
 import json
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.parse
@@ -326,7 +328,7 @@ class TableAndExportTests(unittest.TestCase):
 class HttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = app.ThreadingHTTPServer(("127.0.0.1", 0), app.Handler)
+        cls.server = app.AppServer(("127.0.0.1", 0), app.Handler)
         cls.base_url = f"http://127.0.0.1:{cls.server.server_port}"
         cls.pdf_data = make_pdf()
         cls.docx_data = make_docx()
@@ -374,6 +376,10 @@ class HttpTests(unittest.TestCase):
         self.assertIn("PDF to PowerPoint", body)
         self.assertIn('<meta name="color-scheme" content="light dark">', body)
         self.assertIn('id="themeToggle"', body)
+        self.assertIn('id="quitButton"', body)
+        self.assertIn("/api/quit", body)
+        self.assertIn("/api/events", body)
+        self.assertIn("new EventSource", body)
         self.assertIn("theme-changing", body)
         self.assertIn("--theme-duration", body)
         self.assertIn('html[data-theme="dark"]', body)
@@ -387,6 +393,95 @@ class HttpTests(unittest.TestCase):
                 payload = json.load(response)
 
         self.assertEqual(payload, {"ollama": ["qwen2.5:3b"]})
+
+    def test_quit_endpoint_requires_header_and_stops_server(self):
+        server = app.AppServer(("127.0.0.1", 0), app.Handler)
+        base_url = f"http://127.0.0.1:{server.server_port}"
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            request = urllib.request.Request(base_url + "/api/quit", data=b"", method="POST")
+            with self.assertRaises(urllib.error.HTTPError) as rejected:
+                urllib.request.urlopen(request, timeout=5)
+            self.assertEqual(rejected.exception.code, 403)
+            rejected.exception.close()
+            self.assertTrue(thread.is_alive())
+
+            request = urllib.request.Request(
+                base_url + "/api/quit",
+                data=b"",
+                headers={"X-Qilvestoir-Quit": "1"},
+                method="POST",
+            )
+            with urllib.request.urlopen(request, timeout=5) as response:
+                payload = json.load(response)
+            self.assertEqual(payload, {"stopping": True})
+            thread.join(timeout=5)
+            self.assertFalse(thread.is_alive())
+        finally:
+            if thread.is_alive():
+                server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
+
+    def test_last_event_stream_close_stops_server(self):
+        with patch.object(app, "TAB_CLOSE_GRACE_SECONDS", 0.05):
+            server = app.AppServer(("127.0.0.1", 0), app.Handler)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            connections = []
+            responses = []
+            try:
+                for _ in range(2):
+                    connection = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+                    connection.request("GET", "/api/events")
+                    response = connection.getresponse()
+                    self.assertEqual(response.status, 200)
+                    self.assertIn("text/event-stream", response.getheader("Content-Type"))
+                    connections.append(connection)
+                    responses.append(response)
+                self.assertEqual(server.viewers, 2)
+
+                responses[0].close()
+                deadline = time.monotonic() + 3
+                while server.viewers != 1 and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                self.assertEqual(server.viewers, 1)
+                time.sleep(0.1)
+                self.assertTrue(thread.is_alive())
+
+                responses[1].close()
+                thread.join(timeout=3)
+                self.assertFalse(thread.is_alive())
+            finally:
+                for response in responses:
+                    response.close()
+                for connection in connections:
+                    connection.close()
+                if thread.is_alive():
+                    server.shutdown()
+                server.server_close()
+                thread.join(timeout=5)
+
+    def test_refresh_cancels_pending_tab_close_shutdown(self):
+        with patch.object(app, "TAB_CLOSE_GRACE_SECONDS", 0.2):
+            server = app.AppServer(("127.0.0.1", 0), app.Handler)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                server.viewer_connected()
+                server.viewer_disconnected()
+                server.viewer_connected()
+                time.sleep(0.3)
+                self.assertTrue(thread.is_alive())
+                server.viewer_disconnected()
+                thread.join(timeout=3)
+                self.assertFalse(thread.is_alive())
+            finally:
+                if thread.is_alive():
+                    server.shutdown()
+                server.server_close()
+                thread.join(timeout=5)
 
     def test_xlsx_endpoint_returns_workbook(self):
         request = urllib.request.Request(
