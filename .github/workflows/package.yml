@@ -26,7 +26,7 @@ jobs:
           - os: windows-latest
             artifact: Qilvestoir-windows
             path: dist/Qilvestoir.exe
-          - os: macos-26
+          - os: macos-26-intel
             artifact: Qilvestoir-macos-intel
             path: dist/Qilvestoir-macOS-intel.dmg
           - os: macos-latest
