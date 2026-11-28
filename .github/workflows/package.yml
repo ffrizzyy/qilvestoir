@@ -1,0 +1,67 @@
+name: Package
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Package (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: Qilvestoir-windows
+            path: dist/Qilvestoir.exe
+          - os: macos-latest
+            artifact: Qilvestoir-macos-apple-silicon
+            path: dist/Qilvestoir-macOS-apple-silicon.dmg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-build.txt
+          python -m pip check
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build package
+        run: pyinstaller --noconfirm --clean packaging/qilvestoir.spec
+
+      - name: Smoke test package
+        run: python packaging/smoke_test.py
+
+      - name: Create macOS disk image
+        if: runner.os == 'macOS'
+        run: hdiutil create -volname Qilvestoir -srcfolder dist/Qilvestoir.app -ov -format UDZO "${{ matrix.path }}"
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.path }}
+          if-no-files-found: error
+          retention-days: 14
