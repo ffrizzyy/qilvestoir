@@ -26,9 +26,12 @@ jobs:
           - os: windows-latest
             artifact: Qilvestoir-windows
             path: dist/Qilvestoir.exe
+          - os: macos-15
+            artifact: Qilvestoir-macos-intel
+            path: dist/Qilvestoir-macOS-intel.dmg
           - os: macos-latest
-            artifact: Qilvestoir-macos
-            path: dist/Qilvestoir-macOS.dmg
+            artifact: Qilvestoir-macos-apple-silicon
+            path: dist/Qilvestoir-macOS-apple-silicon.dmg
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -53,7 +56,7 @@ jobs:
 
       - name: Create macOS disk image
         if: runner.os == 'macOS'
-        run: hdiutil create -volname Qilvestoir -srcfolder dist/Qilvestoir.app -ov -format UDZO dist/Qilvestoir-macOS.dmg
+        run: hdiutil create -volname Qilvestoir -srcfolder dist/Qilvestoir.app -ov -format UDZO "${{ matrix.path }}"
 
       - name: Upload package
         uses: actions/upload-artifact@v4
