@@ -20,6 +20,9 @@ dist/
 .coverage
 htmlcov/
 
+# Deployment secrets
+deploy/.env
+
 # App output and scratch files
 *.xlsx
 *.docx

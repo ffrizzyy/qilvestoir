@@ -13,3 +13,15 @@ Pillow>=10.0
 # PDF rendering and page tools
 pypdfium2>=4.30
 pypdf>=5.0
+
+# Markdown and HTML rendering
+markdown>=3.7
+xhtml2pdf>=0.2.29
+
+# Right-to-left text (Arabic, Hebrew) in generated PDFs
+arabic-reshaper>=3.0
+python-bidi>=0.4.2
+
+# Video and audio (bundles an FFmpeg binary) and iPhone HEIC photos
+imageio-ffmpeg>=0.5
+pillow-heif>=0.18

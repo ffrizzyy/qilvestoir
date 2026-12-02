@@ -9,6 +9,8 @@ root = Path(SPECPATH).resolve().parent
 rapidocr_spec = importlib.util.find_spec("rapidocr_onnxruntime")
 rapidocr_root = Path(rapidocr_spec.origin).parent
 datas = collect_data_files("rapidocr_onnxruntime")
+# the FFmpeg binary used for video and audio
+datas += collect_data_files("imageio_ffmpeg", subdir="binaries")
 
 if sys.platform == "win32":
     icon = root / "assets" / "qilvestoir.ico"
@@ -22,7 +24,7 @@ a = Analysis(
     pathex=[str(root), str(rapidocr_root)],
     binaries=[],
     datas=datas,
-    hiddenimports=["ch_ppocr_v2_cls", "ch_ppocr_v3_det", "ch_ppocr_v3_rec"],
+    hiddenimports=["ch_ppocr_v2_cls", "ch_ppocr_v3_det", "ch_ppocr_v3_rec", "pillow_heif"],
     hookspath=[],
     runtime_hooks=[],
     excludes=[],

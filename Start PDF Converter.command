@@ -11,7 +11,7 @@ if [ ! -x .venv/bin/python ]; then
   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt || { rm -rf .venv; echo "Setup failed."; read -p "Press Enter."; exit 1; }
   .venv/bin/pip install rapidocr-onnxruntime || echo "NOTE: OCR not installed; scanned files will not work."
 fi
-if ! .venv/bin/python -c "import pdfplumber, openpyxl, docx, pptx, reportlab, img2pdf, PIL, pypdfium2, pypdf" >/dev/null 2>&1; then
+if ! .venv/bin/python -c "import pdfplumber, openpyxl, docx, pptx, reportlab, img2pdf, PIL, pypdfium2, pypdf, markdown, xhtml2pdf, imageio_ffmpeg, pillow_heif" >/dev/null 2>&1; then
   echo "Updating Qilvestoir's conversion tools..."
   .venv/bin/pip install -r requirements.txt || { echo "Setup failed."; exit 1; }
 fi
