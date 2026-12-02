@@ -56,6 +56,8 @@ XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 MAX_UPLOAD_BYTES = 200 * 1024 * 1024
 MAX_MEDIA_BYTES = 10 * 1024 * 1024 * 1024  # video and audio are streamed through disk, never held in memory
 MAX_SPREADSHEET_CELLS = 250_000
+# xhtml2pdf refuses local resources over 20 MB, and a 23 MB macOS font becomes a huge data URI
+MAX_EMBEDDED_FONT_BYTES = 8 * 1024 * 1024
 
 
 class RequestError(RuntimeError):
@@ -506,15 +508,17 @@ def pdf_font_faces():
 
     windows_fonts = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
     dejavu = "/usr/share/fonts/truetype/dejavu/DejaVuSans"
+    mac_fonts = "/System/Library/Fonts/Supplemental"
     # (family, regular, bold, italic, bold italic)
     candidates = [
         ("Sans", *(os.path.join(windows_fonts, f"segoeui{suffix}.ttf") for suffix in ("", "b", "i", "z"))),
         ("CJK", os.path.join(windows_fonts, "msyh.ttc"), os.path.join(windows_fonts, "msyhbd.ttc"), None, None),
-        ("Sans", "/System/Library/Fonts/Supplemental/Arial Unicode.ttf", None, None, None),
-        ("CJK", "/System/Library/Fonts/Supplemental/Songti.ttc", None, None, None),
+        ("Sans", f"{mac_fonts}/Arial.ttf", f"{mac_fonts}/Arial Bold.ttf", f"{mac_fonts}/Arial Italic.ttf", f"{mac_fonts}/Arial Bold Italic.ttf"),
+        ("CJK", f"{mac_fonts}/Songti.ttc", None, None, None),
+        ("Unicode", f"{mac_fonts}/Arial Unicode.ttf", None, None, None),
         ("Sans", f"{dejavu}.ttf", f"{dejavu}-Bold.ttf", f"{dejavu}-Oblique.ttf", f"{dejavu}-BoldOblique.ttf"),
         ("CJK", "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", None, None, None),
-        ("Sans", "/Library/Fonts/Arial Unicode.ttf", None, None, None),
+        ("Unicode", "/Library/Fonts/Arial Unicode.ttf", None, None, None),
     ]
     faces = {}
     normal_name, bold_name = "Helvetica", "Helvetica-Bold"
@@ -551,18 +555,20 @@ def embedded_pdf_font_css():
     if _PDF_FONT_CSS_CACHE is not None:
         return _PDF_FONT_CSS_CACHE
     windows_fonts = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
+    mac_fonts = "/System/Library/Fonts/Supplemental"
     candidates = [
         (os.path.join(windows_fonts, "segoeui.ttf"), os.path.join(windows_fonts, "segoeuib.ttf")),
-        ("/System/Library/Fonts/Supplemental/Arial Unicode.ttf", None),
+        (f"{mac_fonts}/Arial.ttf", f"{mac_fonts}/Arial Bold.ttf"),
         ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        (f"{mac_fonts}/Arial Unicode.ttf", None),
         ("/Library/Fonts/Arial Unicode.ttf", None),
     ]
     for normal_path, bold_path in candidates:
-        if not os.path.isfile(normal_path):
+        if not os.path.isfile(normal_path) or os.path.getsize(normal_path) > MAX_EMBEDDED_FONT_BYTES:
             continue
         with open(normal_path, "rb") as font_file:
             normal_data = base64.b64encode(font_file.read()).decode("ascii")
-        if bold_path and os.path.isfile(bold_path):
+        if bold_path and os.path.isfile(bold_path) and os.path.getsize(bold_path) <= MAX_EMBEDDED_FONT_BYTES:
             with open(bold_path, "rb") as font_file:
                 bold_data = base64.b64encode(font_file.read()).decode("ascii")
         else:
