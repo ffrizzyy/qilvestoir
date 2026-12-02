@@ -4,9 +4,9 @@
 
 A free, offline document studio with a polished drag-and-drop browser page. Convert PDFs, create PDFs, organize pages, and convert documents, spreadsheets, media, and images — everything runs on your own machine.
 
-[![CI](https://github.com/ffrizzyy/pdf-converter/actions/workflows/ci.yml/badge.svg)](https://github.com/ffrizzyy/pdf-converter/actions/workflows/ci.yml)
-[![Package](https://github.com/ffrizzyy/pdf-converter/actions/workflows/package.yml/badge.svg)](https://github.com/ffrizzyy/pdf-converter/actions/workflows/package.yml)
-[![Release](https://img.shields.io/github/v/release/ffrizzyy/pdf-converter)](https://github.com/ffrizzyy/pdf-converter/releases)
+[![CI](https://github.com/ffrizzyy/qilvestoir/actions/workflows/ci.yml/badge.svg)](https://github.com/ffrizzyy/qilvestoir/actions/workflows/ci.yml)
+[![Package](https://github.com/ffrizzyy/qilvestoir/actions/workflows/package.yml/badge.svg)](https://github.com/ffrizzyy/qilvestoir/actions/workflows/package.yml)
+[![Release](https://img.shields.io/github/v/release/ffrizzyy/qilvestoir)](https://github.com/ffrizzyy/qilvestoir/releases)
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-8C2F39?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Docker-555)
 ![License](https://img.shields.io/badge/license-MIT-1B2540)
