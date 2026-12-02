@@ -1,0 +1,61 @@
+name: qilvestoir
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: "8765"
+      QILVESTOIR_HOST: 0.0.0.0
+      QILVESTOIR_NO_BROWSER: "1"
+      QILVESTOIR_KEEP_ALIVE: "1"
+      # Working/temp files from conversions live on the named volume, never in the container layer.
+      TMPDIR: /data/tmp
+      QILVESTOIR_STORAGE_GB: ${QILVESTOIR_STORAGE_GB:-50}
+      # Set to http://ollama:11434 when running with: docker compose --profile ai up -d
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://127.0.0.1:11434}
+    volumes:
+      - data:/data
+    networks:
+      - internal
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${QILVESTOIR_HTTP_PORT:-8091}:80"
+    environment:
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:?set BASIC_AUTH_USER in deploy/.env}
+      BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:?set BASIC_AUTH_HASH in deploy/.env}
+      QILVESTOIR_UPSTREAM: app:8765
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - internal
+
+  # Optional offline AI re-read. Start with:  docker compose --profile ai up -d
+  # Then pull a model once:  docker compose exec ollama ollama pull qwen2.5:3b
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: 10m
+    volumes:
+      - ollama:/root/.ollama
+    networks:
+      - internal
+
+volumes:
+  data:
+  caddy:
+  ollama:
+
+networks:
+  internal:

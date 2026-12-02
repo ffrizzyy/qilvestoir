@@ -18,7 +18,7 @@ if not exist ".venv\Scripts\python.exe" (
   ".venv\Scripts\python.exe" -m pip install rapidocr-onnxruntime
   if errorlevel 1 echo NOTE: OCR could not be installed, so scanned files will not work. Python 3.10-3.12 is recommended.
 )
-".venv\Scripts\python.exe" -c "import pdfplumber, openpyxl, docx, pptx, reportlab, img2pdf, PIL, pypdfium2, pypdf" >nul 2>nul
+".venv\Scripts\python.exe" -c "import pdfplumber, openpyxl, docx, pptx, reportlab, img2pdf, PIL, pypdfium2, pypdf, markdown, xhtml2pdf, imageio_ffmpeg, pillow_heif" >nul 2>nul
 if errorlevel 1 (
   echo Updating Qilvestoir's conversion tools...
   ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto :fail
