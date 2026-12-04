@@ -6,7 +6,7 @@ openpyxl>=3.1.5
 # Word, PowerPoint, and PDF creation
 python-docx>=1.2.0
 python-pptx>=1.0
-reportlab>=4.0
+reportlab>=5.1.2
 img2pdf>=0.5
 Pillow>=10.0
 
