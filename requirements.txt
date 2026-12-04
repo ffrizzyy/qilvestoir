@@ -20,7 +20,7 @@ xhtml2pdf>=0.2.29
 
 # Right-to-left text (Arabic, Hebrew) in generated PDFs
 arabic-reshaper>=3.0
-python-bidi>=0.4.2
+python-bidi>=0.6.12
 
 # Video and audio (bundles an FFmpeg binary) and iPhone HEIC photos
 imageio-ffmpeg>=0.5
