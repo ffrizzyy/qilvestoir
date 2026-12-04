@@ -12,7 +12,7 @@ Pillow>=10.0
 
 # PDF rendering and page tools
 pypdfium2>=4.30
-pypdf>=5.0
+pypdf>=7.2.0
 
 # Markdown and HTML rendering
 markdown>=3.7
