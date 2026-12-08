@@ -11,6 +11,8 @@ A free, offline document studio with a polished drag-and-drop browser page. Conv
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Docker-555)
 ![License](https://img.shields.io/badge/license-MIT-1B2540)
 
+![Qilvestoir home page: 46 tools grouped by category, searchable from one page](docs/screenshots/home.png)
+
 - **Private by default** — no account, no API keys, no telemetry. The server makes no external requests; the only optional network call is to your own Ollama instance.
 - **46 tools, one page** — searchable cards, seven color-coded groups, a focused view per tool, parchment light and ink dark themes, and an editable preview before you download.
 - **Honest output** — every conversion reports the method it used and what to double-check.
