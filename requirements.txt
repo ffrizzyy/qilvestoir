@@ -25,3 +25,10 @@ python-bidi>=0.4.2
 # Video and audio (bundles an FFmpeg binary) and iPhone HEIC photos
 imageio-ffmpeg>=0.5
 pillow-heif>=0.18
+
+# QR codes
+qrcode>=8.0
+
+# Password-protected ZIP (MIT) and 7z (LGPL)
+pyzipper>=0.3.6
+py7zr>=1.0

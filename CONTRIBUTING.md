@@ -44,7 +44,7 @@ Also test by hand with representative PDFs, images, Word documents, and workbook
 1. Fork the repo and create a branch: `fix/date-detection` or `feat/rotate-pages`.
 2. Make one focused change. Describe the before/after behaviour in the PR.
 3. Run `python -m unittest discover -s tests -v`.
-4. Confirm the app still starts and representative tools in all three groups work.
+4. Confirm the app still starts and representative tools in all five groups work.
 5. Include the exact command you used to test, and the kind of PDF you tested with.
 6. Link the issue the PR closes, if any.
 
