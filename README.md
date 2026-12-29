@@ -1,19 +1,21 @@
 # Qilvestoir
 
-*Same words. New clothes.*
+<p align="center"><img src="assets/brand/png/logo-stacked.png" width="260" alt="Qilvestoir: a pine circle badge with a mint inner ring and a Q drawn as a pen nib, above the Qilvestoir wordmark"></p>
 
-A free, offline document studio with a polished drag-and-drop browser page. Drop any file and pick what it should become — PDFs, documents, spreadsheets, images, video, audio, subtitles, e-books, QR codes — everything runs on your own machine.
+*Never leaves the room.*
+
+A free, offline document studio with a polished drag-and-drop browser page. Lay any file on the desk and pick what it should become — PDFs, documents, spreadsheets, images, video, audio, subtitles, e-books, QR codes — everything is transcribed on your own machine.
 
 [![CI](https://github.com/ffrizzyy/qilvestoir/actions/workflows/ci.yml/badge.svg)](https://github.com/ffrizzyy/qilvestoir/actions/workflows/ci.yml)
 [![Package](https://github.com/ffrizzyy/qilvestoir/actions/workflows/package.yml/badge.svg)](https://github.com/ffrizzyy/qilvestoir/actions/workflows/package.yml)
 [![Release](https://img.shields.io/github/v/release/ffrizzyy/qilvestoir)](https://github.com/ffrizzyy/qilvestoir/releases)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-8C2F39?logo=python&logoColor=white)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Docker-555)
-![License](https://img.shields.io/badge/license-MIT-1B2540)
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-0E2B22?logo=python&logoColor=4FD6A0)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Docker-176B53)
+![License](https://img.shields.io/badge/license-MIT-0E2B22)
 
 - **Private by default** — no account, no API keys, no telemetry. The server makes no external requests; the only optional network call is to your own Ollama instance.
 - **Drop any file, pick any format** — the home page reads what you drop and offers every sensible output: Word, Excel, PowerPoint, PDF, images, text, data, subtitles, audio or video.
-- **50 tools, one page** — a drop box and five color-coded groups (Convert, Edit, Compress, Combine, Protect), search, a focused view per tool, parchment light and ink dark themes, and an editable preview before you download.
+- **50 tools, one page** — a drop box and five color-coded groups (Convert, Edit, Compress, Combine, Protect), search, a focused view per tool, pale-paper light and pine dark themes, and an editable preview before you download.
 - **Honest output** — every conversion reports the method it used and what to double-check.
 
 ## Contents
@@ -83,8 +85,8 @@ Extras:
 - **Overflow repair** — text that spilled into a neighbouring column is merged back, with a note.
 - **Optional offline AI re-read** — if an Ollama instance is reachable, a small model can re-read messy files. Nothing is sent to the cloud.
 - **Honest notes** — every conversion tells you which method was used and what to double-check.
-- **One page** — a drop box and five color-coded group cards that open one group of tools at a time, search, a focused view per tool, parchment light and ink dark themes, a remembered theme switch, keyboard navigation, reduced-motion support, and responsive layouts.
-- **Video and audio** use the FFmpeg binary bundled by `imageio-ffmpeg` (GPL). Files up to 10 GB are streamed to disk and converted in the background with progress and cancel. Two jobs run at a time. The upload is deleted once converted. The result is kept for 2 days, listed under **Your results** in the browser that made it, then deleted; kept results plus uploads in flight are capped at 50 GB (`QILVESTOIR_STORAGE_GB`).
+- **One page** — a drop box and five color-coded group cards that open one group of tools at a time, search, a focused view per tool, pale-paper light and pine dark themes, a remembered theme switch, keyboard navigation, reduced-motion support, and responsive layouts.
+- **Video and audio** use the FFmpeg binary bundled by `imageio-ffmpeg` (GPL). Files up to 10 GB are streamed to disk and converted in the background with progress and cancel. Two jobs run at a time. The upload is deleted once converted. The result is kept for 2 days, listed under **Fair copies** in the browser that made it, then deleted; kept results plus uploads in flight are capped at 50 GB (`QILVESTOIR_STORAGE_GB`).
 - **Target size** — pick a preset or type a number of MB. PDFs and pictures that cannot get that small are made as small as possible and say so; a video too long for the size is refused. A target for pictures can lower their dimensions as well as their quality.
 - **Office compression** shrinks the JPG and PNG pictures inside `.docx`, `.pptx` and `.xlsx`; text and layout are left alone.
 - **Passwords** — locked ZIPs use AES (Windows Explorer cannot open these; use 7-Zip or similar). Locked 7z files also hide the file names. Uses `pyzipper` (MIT) and `py7zr` (LGPL).
@@ -213,7 +215,7 @@ ThreadingHTTPServer ──► pdfplumber ──► tables / word positions / tex
 
 ### Jobs and results
 
-Video and audio uploads are written to a temporary folder on disk, never held in memory. Two jobs run at a time; further jobs wait. A finished result is listed under **Your results** in the browser that created it and deleted after two days, when the storage ceiling is hit, or when you release it. Cancelling a job deletes its files immediately.
+Video and audio uploads are written to a temporary folder on disk, never held in memory. Two jobs run at a time; further jobs wait. A finished result is listed under **Fair copies** in the browser that created it and deleted after two days, when the storage ceiling is hit, or when you release it. Cancelling a job deletes its files immediately.
 
 ---
 
@@ -351,7 +353,7 @@ qilvestoir/
 ├── packaging/
 │   ├── qilvestoir.spec         # PyInstaller build (Windows exe, macOS app)
 │   └── smoke_test.py           # post-build check of the packaged app
-├── assets/                     # favicon and packaging icons
+├── assets/                     # favicon, packaging icons and the logo pack (assets/brand/)
 ├── Start PDF Converter.bat     # one-click setup + run (Windows)
 ├── Start PDF Converter.command # one-click setup + run (macOS)
 ├── requirements.txt
@@ -377,7 +379,11 @@ The whole app is one dependency-light Python file, so it is easy to read, audit,
 
 ## Brand
 
-The Qilvestoir mark is a quill drawn inside a ring: ink `#1B2540` and wine `#8C2F39` on parchment `#F4EDE0`, with gold `#B08D57` hairlines. Light and dark lockups live in `assets/`; the favicon and packaging icons derive from the same mark. The interface pairs a Georgia serif for headings with a system sans for body text.
+Qilvestoir is a quiet scriptorium on your own machine — *quill* + *vest* (to clothe) + *-oir* (a place), said "kil-ves-TWAR". Converting a document is transcription: the same words, rewritten in a new hand.
+
+The mark is a circle badge: a pine disc, a thin mint inner ring, and a Q whose tail is a pen nib. The palette is only Pine `#0E2B22`, Mint `#4FD6A0` and Pale `#F2F8F5`: light mode is a pale page with pine text and a mint primary action; dark mode is a pine page with pale text and mint accents. Headings use Sora, body text Inter, and filenames and formats JetBrains Mono, each falling back to system fonts so the app makes no external requests. The full logo pack — lockups, wordmark, app icons, favicons, social preview and `BRAND.md` — lives in [`assets/brand/`](assets/brand/); the favicon and packaging icons derive from the same badge.
+
+The interface speaks in the same voice: converting is **Transcribing…**, finished output is a **fair copy** under **Fair copies**, the drop box says *Lay your document on the desk*, success says *Done. Your copy is on the desk.*, an unsupported file answers *The ink smudged. That format isn't supported yet.*, and the launcher says *Lighting the lamp…* and *Lamp out. Nothing was kept.* The top bar carries the badge *Local only - no upload*.
 
 Built with open-source tools: pdfplumber, pypdf, pypdfium2, openpyxl, python-docx, python-pptx, reportlab, img2pdf, Pillow, markdown, xhtml2pdf, RapidOCR, pdf2docx, qrcode, pyzipper, py7zr, LibreOffice, and FFmpeg (via `imageio-ffmpeg`).
 

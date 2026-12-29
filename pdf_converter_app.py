@@ -3973,84 +3973,93 @@ PAGE = r"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>try{if(localStorage.getItem("qilvestoir-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iUWlsdmVzdG9pciBmYXZpY29uIj48dGl0bGU+UWlsdmVzdG9pcjwvdGl0bGU+PHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIyNDAiIHJ4PSI1NCIgZmlsbD0iIzFCMjU0MCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yLDgpIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMTIiIHI9IjUyIiBmaWxsPSJub25lIiBzdHJva2U9IiNGNEVERTEiIHN0cm9rZS13aWR0aD0iMjQiLz48cGF0aCBkPSJNMTMwLjMgMTIyLjMgTDE1MS41IDEyMy43IEwxODQgMTc2IEwxMzEuNyAxNDMuNSBaIiBmaWxsPSIjQzlBMTVGIiBzdHJva2U9IiMxQjI1NDAiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4K">
-<title>Qilvestoir — Same words. New clothes.</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjEyMCIgZmlsbD0iIzBFMkIyMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yLDgpIj48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMTIiIHI9IjUyIiBmaWxsPSJub25lIiBzdHJva2U9IiNGMkY4RjUiIHN0cm9rZS13aWR0aD0iMjQiLz48cGF0aCBkPSJNMTMwLjMgMTIyLjMgTDE1MS41IDEyMy43IEwxODQgMTc2IEwxMzEuNyAxNDMuNSBaIiBmaWxsPSIjNEZENkEwIiBzdHJva2U9IiMwRTJCMjIiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=">
+<title>Qilvestoir — Never leaves the room.</title>
 <style>
 :root{
-  --logo-ink:#1b2540;--logo-wine:#8c2f39;--logo-gold:#b08d57;--logo-sand:#d9cdb5;
-  --bg:#f4ede0;--surface:#fffcf5;--surface-2:#f7f0e4;--text:#1b2540;--muted:#716b61;
-  --line:rgba(27,37,64,.12);--line-strong:rgba(27,37,64,.24);--accent:#b08d57;--accent-ink:#7c5f33;--accent-soft:#f1e7d5;
-  --danger:#8c2f39;--danger-soft:#f8e7e7;--success:#3f6b4f;--success-soft:#e9f1ea;
-  --mesh:radial-gradient(circle at 15% 0%,#b08d57,transparent 65%),radial-gradient(circle at 100% 100%,#8c2f39,transparent 70%),radial-gradient(circle at 0% 100%,#1b2540,transparent 65%),radial-gradient(circle at 100% 0%,#d9cdb5,transparent 65%),#8c2f39;
-  --stripe:linear-gradient(90deg,#1b2540,#8c2f39 32%,#b08d57 66%,#d9cdb5);
-  --primary:#8c2f39;--primary-text:#fffcf5;
-  --headline:linear-gradient(100deg,#1b2540,#8c2f39 45%,#b08d57 82%);
-  --shadow:0 1px 2px rgba(27,37,64,.05),0 10px 30px rgba(27,37,64,.08);
-  --shadow-lift:0 2px 4px rgba(27,37,64,.06),0 16px 36px rgba(27,37,64,.14);
+  --pine:#0e2b22;--mint:#4fd6a0;--pale:#f2f8f5;
+  --bg:#f2f8f5;--surface:#ffffff;--surface-2:#e8f1ed;--text:#0e2b22;--muted:#52685f;
+  --line:rgba(14,43,34,.12);--line-strong:rgba(14,43,34,.26);
+  --accent:#4fd6a0;--accent-ink:#0b6b4c;--accent-soft:rgba(79,214,160,.18);
+  --danger:#9e2f3d;--danger-soft:#fbe9ec;--success:#12694a;--success-soft:#dcf3e8;
+  --primary:#4fd6a0;--primary-text:#0e2b22;
+  --shadow:0 1px 2px rgba(14,43,34,.05),0 10px 30px rgba(14,43,34,.08);
+  --shadow-lift:0 2px 4px rgba(14,43,34,.06),0 16px 36px rgba(14,43,34,.14);
   --ease-out:cubic-bezier(.23,1,.32,1);--theme-duration:180ms;
-  --display:Georgia,"Times New Roman",serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace
+  --display:Sora,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --r-card:24px;--r-panel:20px;--r-pill:999px
 }
 html[data-theme="dark"]{
-  --bg:#1b2540;--surface:#222f4d;--surface-2:#273657;--text:#f4ede0;--muted:#b8b0a2;
-  --line:rgba(244,237,224,.13);--line-strong:rgba(244,237,224,.26);--accent:#c9a15f;--accent-ink:#e3c184;--accent-soft:rgba(201,161,95,.13);
-  --danger:#e38b93;--danger-soft:rgba(140,47,57,.22);--success:#9fc4a9;--success-soft:rgba(63,107,79,.26);
-  --primary:#8c2f39;--primary-text:#f4ede0;
-  --headline:linear-gradient(100deg,#e3c184,#c9a15f 45%,#e38b93);
-  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.25);
-  --shadow-lift:0 2px 4px rgba(0,0,0,.3),0 18px 40px rgba(0,0,0,.42)
+  --bg:#0e2b22;--surface:#123a2e;--surface-2:#184a3a;--text:#f2f8f5;--muted:#a3c0b5;
+  --line:rgba(242,248,245,.12);--line-strong:rgba(242,248,245,.26);
+  --accent:#4fd6a0;--accent-ink:#7fe6c0;--accent-soft:rgba(79,214,160,.14);
+  --danger:#ff9da8;--danger-soft:rgba(158,47,61,.28);--success:#7fe6c0;--success-soft:rgba(18,105,74,.32);
+  --primary:#4fd6a0;--primary-text:#0e2b22;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.28);
+  --shadow-lift:0 2px 4px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45)
 }
 /* One slice of the Qilvestoir palette per tool group. */
-[data-group="any"]{--g1:#8c2f39;--g2:#b08d57;--on-g:#fffcf5;--g-ink:#8c2f39}
-[data-group="convert"]{--g1:#1b2540;--g2:#3a4a76;--on-g:#fffcf5;--g-ink:#1b2540}
-[data-group="edit"]{--g1:#4a5d6b;--g2:#1b2540;--on-g:#fffcf5;--g-ink:#40525f}
-[data-group="compress"]{--g1:#b08d57;--g2:#8a6a3c;--on-g:#fffcf5;--g-ink:#7c5f33}
-[data-group="combine"]{--g1:#716b61;--g2:#9a8a74;--on-g:#fffcf5;--g-ink:#5c564d}
-[data-group="protect"]{--g1:#3b2f4a;--g2:#5c3a4e;--on-g:#fffcf5;--g-ink:#4a3a56}
-html[data-theme="dark"] [data-group="any"]{--g-ink:#e38b93}
-html[data-theme="dark"] [data-group="convert"]{--g-ink:#a9b8e0}
-html[data-theme="dark"] [data-group="edit"]{--g-ink:#a8bccb}
-html[data-theme="dark"] [data-group="compress"]{--g-ink:#e3c184}
-html[data-theme="dark"] [data-group="combine"]{--g-ink:#cdbfa9}
-html[data-theme="dark"] [data-group="protect"]{--g-ink:#c9a8be}
+[data-group="any"]{--g1:#0e2b22;--on-g:#4fd6a0;--g-ink:#0b6147}
+[data-group="convert"]{--g1:#0d4f3d;--on-g:#f2f8f5;--g-ink:#0b6b4c}
+[data-group="edit"]{--g1:#155e69;--on-g:#f2f8f5;--g-ink:#125c68}
+[data-group="compress"]{--g1:#0f3d33;--on-g:#8feccb;--g-ink:#0d5a45}
+[data-group="combine"]{--g1:#3f6a52;--on-g:#f2f8f5;--g-ink:#355c45}
+[data-group="protect"]{--g1:#22384a;--on-g:#bfe9da;--g-ink:#294558}
+html[data-theme="dark"] [data-group="any"]{--g1:#1c7357;--g-ink:#7fe6c0}
+html[data-theme="dark"] [data-group="convert"]{--g1:#16785a;--g-ink:#8ae8c4}
+html[data-theme="dark"] [data-group="edit"]{--g1:#1f7280;--g-ink:#93d6df}
+html[data-theme="dark"] [data-group="compress"]{--g1:#17624f;--g-ink:#6eddb3}
+html[data-theme="dark"] [data-group="combine"]{--g1:#4a7d60;--g-ink:#abd9bb}
+html[data-theme="dark"] [data-group="protect"]{--g1:#2c4a60;--g-ink:#a7cbe0}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{min-width:320px;background:var(--bg)}
-body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(circle at 8% 0%,rgba(176,141,87,.10),transparent 34rem),radial-gradient(circle at 94% 100%,rgba(140,47,57,.06),transparent 32rem),var(--bg);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+body{margin:0;min-height:100vh;color:var(--text);background:var(--bg);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 button,input,select{font:inherit;color:inherit}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{cursor:pointer}
 button:disabled{cursor:default;opacity:.45}
 button:not(:disabled),a{transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease,color 160ms ease}
 button:not(:disabled):active,a:active{transform:scale(.98)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
+/* Scrollbars */
+@supports not selector(::-webkit-scrollbar){
+  *{scrollbar-width:thin;scrollbar-color:var(--accent-ink) color-mix(in srgb,var(--accent) 16%,transparent)}
+  html{scrollbar-color:var(--accent-ink) transparent}
+}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent-ink) 42%,transparent);border:3px solid transparent;border-radius:999px;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:var(--accent);background-clip:padding-box}
+::-webkit-scrollbar-thumb:active{background:var(--accent-ink);background-clip:padding-box}
+::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-button{display:none}
 h1,h2,h3,p{margin:0}
 .svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
 .icon{width:20px;height:20px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.badge{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--on-g);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.badge{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--g1);color:var(--on-g)}
 
 /* Top bar */
 .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid var(--line)}
-.topbar::before{content:"";display:block;height:3px;background:var(--stripe)}
+.topbar::before{content:"";display:block;height:3px;background:var(--accent)}
 .topbar-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,1fr);align-items:center;gap:18px;max-width:1240px;margin:0 auto;padding:11px 24px}
 .brand{display:flex;align-items:center;gap:12px;justify-self:start;min-width:0;color:inherit;text-decoration:none}
-.brand-mark{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:none}
-.brand-svg{display:block;grid-area:1/1;width:42px;height:42px;transition:opacity var(--theme-duration) var(--ease-out),transform var(--theme-duration) var(--ease-out)}
+.brand-mark{position:relative;display:grid;align-items:center;height:40px;flex:none}
+.brand-svg{display:block;grid-area:1/1;height:40px;width:auto;transition:opacity var(--theme-duration) var(--ease-out),transform var(--theme-duration) var(--ease-out)}
 .brand-svg-dark{opacity:0;transform:scale(.96)}
 html[data-theme="dark"] .brand-svg-light{opacity:0;transform:scale(.96)}
 html[data-theme="dark"] .brand-svg-dark{opacity:1;transform:scale(1)}
-.brand-name{display:block;font:600 21px/1.15 Georgia,"Times New Roman",serif;letter-spacing:.025em}
-.brand-tagline{display:block;margin-top:2px;color:var(--muted);font:italic 11.5px/1.3 Georgia,"Times New Roman",serif;white-space:nowrap}
 .search{position:relative;min-width:0}
 .search .icon{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 .tool-search{width:100%;height:42px;padding:8px 42px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-size:13.5px}
 .tool-search::placeholder{color:var(--muted)}
-.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);padding:1px 7px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font:11px/1.5 var(--mono);pointer-events:none}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);padding:1px 8px;border:1px solid var(--line);border-radius:var(--r-pill);color:var(--muted);font:11px/1.5 var(--mono);pointer-events:none}
 .topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;justify-self:end}
 .privacy-pill{display:flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:12px;font-weight:650;white-space:nowrap}
 .privacy-pill .icon{width:15px;height:15px}
-.icon-button{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--muted)}
+.icon-button{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted)}
 .icon-button .icon{width:17px;height:17px}
 .icon-button.danger{color:var(--danger)}
 .theme-toggle,.quit-toggle{width:38px;height:38px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
@@ -4062,106 +4071,111 @@ html[data-theme="dark"] .theme-toggle .sun{opacity:1;transform:none}
 .page{max-width:1240px;margin:0 auto;padding:0 24px 56px}
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #home{max-width:960px;margin:0 auto;padding-top:22px}
-.drop-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(270px,46vh,420px);margin-bottom:14px;padding:30px 20px;border:2px dashed color-mix(in srgb,var(--g1) 55%,var(--line-strong));border-radius:24px;background:color-mix(in srgb,var(--g1) 6%,var(--surface));box-shadow:var(--shadow);text-align:center;cursor:pointer}
+.drop-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(270px,46vh,420px);margin-bottom:14px;padding:30px 20px;border:2px dashed color-mix(in srgb,var(--g1) 55%,var(--line-strong));border-radius:var(--r-card);background:color-mix(in srgb,var(--g1) 6%,var(--surface));box-shadow:var(--shadow);text-align:center;cursor:pointer}
 .drop-hero.over{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--g1) 16%,var(--surface))}
 .drop-hero h2{font:600 24px/1.3 var(--display);letter-spacing:-.01em}
-.drop-hero p{margin:6px 0 16px;color:var(--muted);font-size:13.5px}
-.choice-title{width:100%;font-size:12px;font-weight:700;color:var(--muted)}
+.choice-title{display:flex;align-items:center;gap:7px;width:100%;font-size:12px;font-weight:700;color:var(--muted)}
+.choice-title .icon{width:15px;height:15px}
 .choice-grid{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .choice{min-width:92px}
 .size-choice{display:grid;gap:8px;width:100%}
 #modeTabs{margin-bottom:14px}
 #level:disabled{opacity:.5;cursor:not-allowed}
 .size[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--g1) 18%,var(--surface))}
-#targetSize{width:120px;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text)}
+#targetSize{width:120px;min-height:42px;padding:9px 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);color:var(--text)}
 .choice:disabled{opacity:.55;cursor:default}
 
 /* Home */
 /* with a group open, the drop box makes room for its tools */
 #home.has-open .drop-hero{min-height:0;padding:18px 20px}
-#home.has-open .drop-hero .drop-icon,#home.has-open .drop-hero p{display:none}
+#home.has-open .drop-hero .drop-icon{display:none}
 #home.has-open .drop-hero h2{margin-bottom:10px;font-size:19px}
 .group-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.group-card{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:11px;min-width:0;padding:12px 8px;border:1px solid var(--line);border-radius:16px;text-align:left;background:linear-gradient(180deg,color-mix(in srgb,var(--g1) 11%,var(--surface)),var(--surface));box-shadow:var(--shadow);color:var(--text)}
+.group-card{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:11px;min-width:0;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r-pill);text-align:left;background:color-mix(in srgb,var(--g1) 7%,var(--surface));box-shadow:var(--shadow);color:var(--text)}
 .group-card strong{font:600 15px/1.3 var(--display)}
 .group-card small{color:var(--muted);font-size:12px}
-.group-card .badge{grid-row:span 2;width:36px;height:36px;border-radius:11px}
+.group-card .badge{grid-row:span 2;width:36px;height:36px}
 .group-card[aria-expanded="true"]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text),var(--shadow-lift)}
 @media(max-width:860px){
-  .group-card{display:flex;flex-direction:column;gap:6px;text-align:center}
+  .group-card{display:flex;flex-direction:column;gap:6px;border-radius:var(--r-panel);text-align:center}
 }
 .groups{display:grid;gap:20px}
-.group{position:relative;overflow:hidden;padding:24px;border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}
-.group::before{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(180deg,color-mix(in srgb,var(--g1) 11%,transparent),transparent);pointer-events:none}
+.group{position:relative;overflow:hidden;padding:24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow)}
 .group-head{position:relative;display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .group-head h2{font:600 18px/1.3 var(--display);letter-spacing:-.01em}
 .tool-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px}
-.tool-card{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;padding:16px 8px 13px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);font-size:12.5px;font-weight:600;line-height:1.3;text-align:center;text-decoration:none}
-.tool-card .badge{width:46px;height:46px;border-radius:14px}
+.tool-card{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;padding:16px 8px 13px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--surface);color:var(--text);font-size:12.5px;font-weight:600;line-height:1.3;text-align:center;text-decoration:none}
+.tool-card .badge{width:46px;height:46px}
 .tool-card .badge .icon{width:23px;height:23px}
-.empty{padding:48px 20px;border:1px dashed var(--line-strong);border-radius:20px;color:var(--muted);text-align:center}
+.empty{padding:48px 20px;border:1px dashed var(--line-strong);border-radius:var(--r-card);color:var(--muted);text-align:center}
+.empty .icon{display:inline-block;vertical-align:-4px;width:20px;height:20px;margin-right:8px}
 
 /* Tool view */
 .tool-view{display:grid;grid-template-columns:232px minmax(0,1fr);align-items:start;gap:20px;padding-top:22px}
 .rail{position:sticky;top:92px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 114px)}
-.back{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-size:13px;font-weight:620;text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);color:var(--text);font-size:13px;font-weight:620;text-decoration:none}
 .back .icon{width:17px;height:17px}
-.rail-box{min-height:0;overflow:auto;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);scrollbar-width:thin}
-.rail-title{padding:3px 8px 9px;color:var(--g-ink);font-size:10.5px;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+.rail-box{min-height:0;overflow:auto;padding:10px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+.rail-title{display:flex;align-items:center;gap:7px;padding:3px 10px 9px;color:var(--g-ink);font-size:10.5px;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+.rail-title .icon{width:14px;height:14px;stroke-width:2.1}
 .rail-list{display:grid;gap:2px}
-.rail-link{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 8px;border-radius:11px;color:var(--text);font-size:12.5px;font-weight:550;text-decoration:none;white-space:nowrap}
-.rail-link .badge{width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--g1) 15%,transparent);color:var(--g-ink);box-shadow:none}
+.rail-link{display:flex;align-items:center;gap:10px;min-width:0;padding:6px 12px 6px 7px;border-radius:var(--r-pill);color:var(--text);font-size:12.5px;font-weight:550;text-decoration:none;white-space:nowrap}
+.rail-link .badge{width:28px;height:28px;background:color-mix(in srgb,var(--g1) 15%,transparent);color:var(--g-ink)}
 .rail-link .badge .icon{width:16px;height:16px}
 .rail-link[aria-current="true"]{background:color-mix(in srgb,var(--g1) 13%,transparent);font-weight:700}
-.rail-link[aria-current="true"] .badge{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--on-g)}
+.rail-link[aria-current="true"] .badge{background:var(--g1);color:var(--on-g)}
 .workspace{min-width:0}
-.workspace-card{overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}
-.workspace-header{display:flex;align-items:center;gap:18px;padding:26px 30px;border-bottom:1px solid var(--line);background:linear-gradient(110deg,color-mix(in srgb,var(--g1) 20%,transparent),color-mix(in srgb,var(--g2) 8%,transparent) 55%,transparent)}
-.workspace-header .badge{width:60px;height:60px;border-radius:18px;box-shadow:0 10px 24px color-mix(in srgb,var(--g1) 32%,transparent)}
+.workspace-card{overflow:hidden;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow)}
+.workspace-header{display:flex;align-items:center;gap:18px;padding:26px 30px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--g1) 6%,var(--surface))}
+.workspace-header .badge{width:60px;height:60px;box-shadow:var(--shadow)}
 .workspace-header .badge .icon{width:30px;height:30px}
 .workspace-header h1{font:600 clamp(23px,3vw,30px)/1.2 var(--display);letter-spacing:-.02em}
 #toolTitle:focus{outline:none}
 .workspace-body{padding:26px 30px 30px}
-.dropzone{padding:44px 20px 32px;border:2px dashed color-mix(in srgb,var(--g1) 55%,var(--line-strong));border-radius:20px;background:color-mix(in srgb,var(--g1) 4%,transparent);text-align:center;cursor:pointer;transition:border-color 180ms ease,background-color 180ms ease,transform 180ms var(--ease-out)}
+.dropzone{padding:44px 20px 32px;border:2px dashed color-mix(in srgb,var(--g1) 55%,var(--line-strong));border-radius:var(--r-card);background:color-mix(in srgb,var(--g1) 4%,transparent);text-align:center;cursor:pointer;transition:border-color 180ms ease,background-color 180ms ease,transform 180ms var(--ease-out)}
 .dropzone.over{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--g1) 15%,transparent);transform:scale(1.006)}
-.drop-icon{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 14px;border-radius:50%;background:var(--mesh);color:#fff;box-shadow:0 12px 28px color-mix(in srgb,var(--logo-green) 30%,transparent)}
+.drop-icon{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 14px;border-radius:50%;background:var(--pine);color:var(--mint);box-shadow:0 10px 22px rgba(14,43,34,.22)}
 .drop-icon .icon{width:28px;height:28px;stroke-width:2}
 .dropzone h2{margin-bottom:14px;font:600 18px/1.3 var(--display)}
 .drop-formats{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:16px}
-.drop-formats span{padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);font:10px/1.6 var(--mono)}
-.primary,.secondary,.quiet{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 18px;border:1px solid transparent;border-radius:12px;font-size:13px;font-weight:650;text-decoration:none}
-.primary{background:var(--primary);color:var(--primary-text);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 26%,transparent);overflow-wrap:anywhere}
+.drop-formats span{padding:2px 10px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);color:var(--muted);font:10px/1.6 var(--mono)}
+.primary,.secondary,.quiet{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 20px;border:1px solid transparent;border-radius:var(--r-pill);font-size:13px;font-weight:650;text-decoration:none}
+.primary{background:var(--primary);color:var(--primary-text);box-shadow:var(--shadow);overflow-wrap:anywhere}
 .secondary{border-color:var(--line-strong);background:var(--surface);color:var(--text)}
 .quiet{background:transparent;color:var(--text)}
 .primary .icon,.secondary .icon,.quiet .icon{width:17px;height:17px}
 .file-list{display:grid;gap:8px;margin-top:14px}
-.file-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:11px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
-.file-row .badge{width:36px;height:36px;border-radius:11px}
+.file-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:11px;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface-2)}
+.file-row .badge{width:36px;height:36px}
 .file-row .badge .icon{width:18px;height:18px}
 .file-name{overflow:hidden;font:500 12.5px/1.4 var(--mono);white-space:nowrap;text-overflow:ellipsis}
 .file-meta{margin-top:2px;color:var(--muted);font:10.5px/1.4 var(--mono)}
 .file-actions{display:flex;gap:3px}
-.tool-options{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2)}
+.tool-options{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--surface-2)}
 .field{display:grid;gap:6px;flex:1 1 180px;max-width:300px}
 .field label{color:var(--muted);font-size:11px;font-weight:650}
-.field input,.field select{width:100%;min-height:40px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)}
+.field input,.field select{width:100%;min-height:40px;padding:9px 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);color:var(--text)}
 .field input::placeholder{color:var(--muted)}
 .field-help{width:100%;color:var(--muted);font-size:11px}
 .action-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px}
 .selection-hint{color:var(--muted);font-size:11.5px}
-.status{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--muted);font-size:12.5px}
+.status{display:flex;align-items:center;gap:9px;margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface-2);color:var(--muted);font-size:12.5px}
+.status-icon{display:grid;place-items:center;flex:none}
+.status-icon .icon{width:17px;height:17px}
 .status.error{border-color:color-mix(in srgb,var(--danger) 25%,transparent);background:var(--danger-soft);color:var(--danger)}
 .status.success{border-color:color-mix(in srgb,var(--success) 24%,transparent);background:var(--success-soft);color:var(--success)}
-.progress-card{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--surface-2)}
-.progress-heading{font-size:12.5px;font-weight:620}
-.results{margin-bottom:22px;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
-.results h2{font:600 17px/1.3 var(--display)}
+.progress-card{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--surface-2)}
+.progress-heading{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:620}
+.progress-heading .icon{width:16px;height:16px}
+.results{margin-bottom:22px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow)}
+.results h2{display:flex;align-items:center;gap:9px;font:600 17px/1.3 var(--display)}
+.results h2 .icon{width:19px;height:19px;color:var(--accent-ink)}
 .result-row{grid-template-columns:minmax(0,1fr) auto}
 .result-row .file-actions{align-items:center;gap:6px}
 .result-row .secondary{min-height:34px;padding:6px 12px}
 .progress-bar.measured{animation:none;transition:width 400ms linear}
 .progress-track{height:6px;margin-top:12px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--text) 8%,transparent)}
-.progress-bar{width:34%;height:100%;border-radius:inherit;background:var(--stripe);animation:indeterminate 1.15s linear infinite}
+.progress-bar{width:34%;height:100%;border-radius:inherit;background:var(--accent-ink);animation:indeterminate 1.15s linear infinite}
 @keyframes indeterminate{from{transform:translateX(-110%)}to{transform:translateX(310%)}}
 .result-card{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
 .result-top{display:flex;align-items:center;gap:13px}
@@ -4170,25 +4184,26 @@ html[data-theme="dark"] .theme-toggle .sun{opacity:1;transform:none}
 .result-top h2{font:600 18px/1.3 var(--display)}
 .result-top p{margin-top:3px;color:var(--muted);font-size:12px}
 .result-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:17px}
-.note{margin-top:14px;padding:11px 13px;border-radius:12px;background:var(--accent-soft);color:var(--muted);font-size:12px;line-height:1.55}
+.note{margin-top:14px;padding:12px 16px;border-radius:16px;background:var(--accent-soft);color:var(--muted);font-size:12px;line-height:1.55}
 .note ul{margin:6px 0 0;padding-left:18px}
 .table-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 9px;color:var(--muted);font-size:11px}
-.table-preview-head strong{color:var(--text);font-size:12px;font-weight:650}
-.wrap{overflow:auto;max-height:440px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.table-preview-head strong{display:flex;align-items:center;gap:7px;color:var(--text);font-size:12px;font-weight:650}
+.table-preview-head strong .icon{width:15px;height:15px;color:var(--accent-ink)}
+.wrap{overflow:auto;max-height:440px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--surface)}
 table{border-collapse:separate;border-spacing:0;width:100%;min-width:520px;font-size:12px}
 th,td{min-width:96px;padding:9px 11px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top;background:var(--surface)}
 th:first-child,td:first-child{position:sticky;left:0;z-index:2;min-width:34px;width:34px;text-align:center}
-th{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--logo-green) 13%,var(--surface));font-weight:650;text-align:left}
-th:first-child{z-index:4;background:color-mix(in srgb,var(--logo-green) 20%,var(--surface))}
+th{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--g-ink) 12%,var(--surface));font-weight:650;text-align:left}
+th:first-child{z-index:4;background:color-mix(in srgb,var(--g-ink) 20%,var(--surface))}
 tr:last-child td{border-bottom:0}th:last-child,td:last-child{border-right:0}
 tr.dt td{position:sticky;top:37px;z-index:1;background:var(--surface-2);color:var(--muted);font-size:10px;text-align:center}
 tr.dt td:first-child{z-index:2}
 td[contenteditable]:focus,th[contenteditable]:focus{outline:2px solid var(--accent);outline-offset:-2px;background:var(--accent-soft)}
 td.x{color:var(--muted);cursor:pointer}
 .ai-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
-.ai-controls select{min-height:38px;max-width:210px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:12px}
+.ai-controls select{min-height:38px;max-width:210px;padding:7px 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);font-size:12px}
 .ai-hint{color:var(--muted);font-size:10.5px}
-.preview{display:block;max-width:100%;max-height:360px;margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.preview{display:block;max-width:100%;max-height:360px;margin-top:16px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--surface)}
 .closed-card{display:grid;place-content:center;justify-items:center;min-height:100vh;padding:24px;text-align:center}
 .closed-card h1{font:600 34px/1.2 var(--display)}.closed-card p{margin-top:10px;color:var(--muted)}
 
@@ -4199,7 +4214,7 @@ td.x{color:var(--muted);cursor:pointer}
   .rail-link:hover{background:color-mix(in srgb,var(--text) 5%,transparent)}
   .icon-button:hover{background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--text)}
   .icon-button.danger:hover{background:var(--danger-soft);color:var(--danger)}
-  .primary:hover{filter:brightness(1.08)}
+  .primary:hover{filter:brightness(.95)}
   .quiet:hover{background:var(--accent-soft)}
 }
 @media(max-width:900px){
@@ -4211,7 +4226,7 @@ td.x{color:var(--muted);cursor:pointer}
   .back{align-self:flex-start}
   .rail-box{padding:6px}
   .rail-title{display:none}
-  .rail-list{display:flex;overflow-x:auto;gap:4px;padding:3px;scrollbar-width:thin}
+  .rail-list{display:flex;overflow-x:auto;gap:4px;padding:3px}
   .rail-link{flex:none}
 }
 @media(max-width:640px){
@@ -4227,7 +4242,7 @@ td.x{color:var(--muted);cursor:pointer}
   .tool-card{padding:12px 4px 10px;font-size:11.5px}
   .workspace-card{border-radius:20px}
   .workspace-header{gap:13px;padding:18px 16px}
-  .workspace-header .badge{width:46px;height:46px;border-radius:14px}
+  .workspace-header .badge{width:46px;height:46px}
   .workspace-header .badge .icon{width:23px;height:23px}
   .workspace-body{padding:16px}
   .dropzone{padding:30px 14px 24px}
@@ -4236,16 +4251,17 @@ td.x{color:var(--muted);cursor:pointer}
   .ai-controls{width:100%;margin-left:0}
   .table-preview-head{flex-direction:column;align-items:flex-start;gap:3px}
 }
+@media(max-width:520px){
+  .brand-svg{height:34px}
+  .privacy-pill{justify-content:center;width:34px;padding:0}
+  .privacy-pill span{display:none}
+}
 @media(max-width:420px){
-  .brand-tagline{display:none}
-  .brand-mark,.brand-svg{width:36px;height:36px}
   .topbar-actions{gap:6px}
   .theme-toggle,.quit-toggle,.privacy-pill{width:34px;height:34px}
-  .privacy-pill{justify-content:center;padding:0}
-  .privacy-pill strong{display:none}
 }
 @media(max-width:360px){
-  .brand-mark,.brand-svg{width:32px;height:32px}
+  .brand-svg{height:30px}
 }
 html.theme-changing,html.theme-changing *,html.theme-changing *::before,html.theme-changing *::after{
   transition-property:color,background-color,border-color,box-shadow,outline-color,fill,stroke,opacity,transform;
@@ -4306,15 +4322,18 @@ html.theme-changing,html.theme-changing *,html.theme-changing *::before,html.the
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 1h6a2 2 0 0 0 2-1l1-13M10 11v6M14 11v6"/></symbol>
   <symbol id="i-reorder" viewBox="0 0 24 24"><path d="M7 20V5M3 9l4-4 4 4M17 4v15m-4-4 4 4 4-4"/></symbol>
   <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.7M20 3v6h-6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-nib" viewBox="0 0 24 24"><path d="M12 2c-2.8 3.4-5 6.2-5 9.6a5 5 0 0 0 2.5 4.3V21l2.5-2 2.5 2v-5.1a5 5 0 0 0 2.5-4.3C17 8.2 14.8 5.4 12 2Z"/><circle cx="12" cy="11.6" r="1.5"/><path d="M12 13.1v3.4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19ZM12 10v4.5M12 17.4v.2"/></symbol>
 </svg>
 <header class="topbar">
   <div class="topbar-inner">
         <a class="brand" href="#" aria-label="Qilvestoir home">
       <span class="brand-mark" aria-hidden="true">
-        <svg class="brand-svg brand-svg-light" viewBox="0 0 240 240"><rect width="240" height="240" rx="54" fill="#F4EDE0" stroke="#D9CDB5"/><rect x="10" y="10" width="220" height="220" rx="44" fill="none" stroke="#B08D57" stroke-width="1.5" opacity=".7"/><g transform="translate(-2,8)"><circle cx="120" cy="112" r="52" fill="none" stroke="#1B2540" stroke-width="18"/><path d="M130.3 122.3 151.5 123.7 184 176 131.7 143.5Z" fill="#8C2F39" stroke="#F4EDE0" stroke-width="5" stroke-linejoin="round"/><line x1="151" y1="143" x2="180" y2="172" stroke="#F4EDE0" stroke-width="2.5" stroke-linecap="round"/><circle cx="151" cy="143" r="4.5" fill="#F4EDE0"/></g></svg>
-        <svg class="brand-svg brand-svg-dark" viewBox="0 0 240 240"><rect width="240" height="240" rx="54" fill="#1B2540"/><rect x="10" y="10" width="220" height="220" rx="44" fill="none" stroke="#B08D57" stroke-width="1.5" opacity=".6"/><g transform="translate(-2,8)"><circle cx="120" cy="112" r="52" fill="none" stroke="#F4EDE0" stroke-width="18"/><path d="M130.3 122.3 151.5 123.7 184 176 131.7 143.5Z" fill="#C9A15F" stroke="#1B2540" stroke-width="5" stroke-linejoin="round"/><line x1="151" y1="143" x2="180" y2="172" stroke="#1B2540" stroke-width="2.5" stroke-linecap="round"/><circle cx="151" cy="143" r="4.5" fill="#1B2540"/></g></svg>
+        <svg class="brand-svg brand-svg-light" viewBox="0 0 600 150" aria-hidden="true"><g transform="translate(22,15) scale(0.5)"><circle cx="120" cy="120" r="120" fill="#0E2B22"/><circle cx="120" cy="120" r="106" fill="none" stroke="#4FD6A0" stroke-width="3"/><g transform="translate(-2,8)"><circle cx="120" cy="112" r="52" fill="none" stroke="#F2F8F5" stroke-width="18"/><path d="M130.3 122.3 L151.5 123.7 L184 176 L131.7 143.5 Z" fill="#4FD6A0" stroke="#0E2B22" stroke-width="5" stroke-linejoin="round"/><line x1="151" y1="143" x2="180" y2="172" stroke="#0E2B22" stroke-width="2.5"/><circle cx="151" cy="143" r="4.5" fill="#0E2B22"/></g></g><g fill="#0E2B22"><path transform="translate(175.0,93) scale(0.05,-0.05)" d="M573 -215Q510 -215 463.5 -199.5Q417 -184 391.0 -143.5Q365 -103 365 -29V-15Q308 -7 261 16Q189 51 141.5 107.5Q94 164 70.5 229.5Q47 295 47 356V378Q47 445 71.0 511.5Q95 578 143.5 632.0Q192 686 264.0 718.5Q336 751 433 751Q529 751 601.0 718.5Q673 686 721.5 632.0Q770 578 794.0 511.5Q818 445 818 378V356Q818 295 794.5 229.5Q771 164 723.5 107.5Q676 51 604 16Q556 -7 497 -15V-38Q497 -69 514.5 -85.5Q532 -102 562 -102H676V-215ZM433 113Q489 113 533.5 133.0Q578 153 609.5 188.5Q641 224 657.5 269.5Q674 315 674 366Q674 421 657.5 467.0Q641 513 609.5 547.0Q578 581 533.0 600.0Q488 619 433 619Q377 619 332.0 600.0Q287 581 255.5 547.0Q224 513 207.5 467.0Q191 421 191 366Q191 315 207.5 269.5Q224 224 255.5 188.5Q287 153 332.0 133.0Q377 113 433 113Z"/><path transform="translate(225.2,93) scale(0.05,-0.05)" d="M92 0V730H234V0Z"/><path transform="translate(248.6,93) scale(0.05,-0.05)" d="M90 0V730H232V125H527V0Z"/><path transform="translate(283.2,93) scale(0.05,-0.05)" d="M254 0 21 730H168L354 118H389L562 730H704L488 0Z"/><path transform="translate(326.6,93) scale(0.05,-0.05)" d="M90 0V730H532V610H229V431H514V311H229V120H540V0Z"/><path transform="translate(363.4,93) scale(0.05,-0.05)" d="M339 -19Q242 -19 175.5 12.0Q109 43 74.0 97.5Q39 152 39 221H178Q178 192 194.0 164.5Q210 137 245.5 120.0Q281 103 339 103Q391 103 426.0 118.0Q461 133 478.0 157.5Q495 182 495 213Q495 252 462.0 275.5Q429 299 360 305L296 310Q191 319 128.5 375.5Q66 432 66 525Q66 595 99.0 645.5Q132 696 191.5 723.5Q251 751 331 751Q414 751 474.0 722.0Q534 693 567.0 640.5Q600 588 600 517H461Q461 547 446.5 572.5Q432 598 403.5 613.5Q375 629 331 629Q289 629 261.0 615.0Q233 601 219.0 577.0Q205 553 205 525Q205 491 230.0 465.5Q255 440 309 436L373 430Q451 424 510.0 397.0Q569 370 601.5 324.0Q634 278 634 213Q634 144 598.0 91.5Q562 39 495.5 10.0Q429 -19 339 -19Z"/><path transform="translate(404.1,93) scale(0.05,-0.05)" d="M234 0V605H23V730H587V605H376V0Z"/><path transform="translate(441.6,93) scale(0.05,-0.05)" d="M433 -19Q334 -19 261.5 16.0Q189 51 141.5 107.5Q94 164 70.5 229.5Q47 295 47 356V378Q47 445 71.0 511.5Q95 578 143.5 632.0Q192 686 264.0 718.5Q336 751 433 751Q529 751 601.0 718.5Q673 686 721.5 632.0Q770 578 794.0 511.5Q818 445 818 378V356Q818 295 794.5 229.5Q771 164 723.5 107.5Q676 51 603.5 16.0Q531 -19 433 -19ZM433 113Q489 113 533.5 133.0Q578 153 609.5 188.5Q641 224 657.5 269.5Q674 315 674 366Q674 421 657.5 467.0Q641 513 609.5 547.0Q578 581 533.0 600.0Q488 619 433 619Q377 619 332.0 600.0Q287 581 255.5 547.0Q224 513 207.5 467.0Q191 421 191 366Q191 315 207.5 269.5Q224 224 255.5 188.5Q287 153 332.0 133.0Q377 113 433 113Z"/><path transform="translate(491.9,93) scale(0.05,-0.05)" d="M92 0V730H234V0Z"/><path transform="translate(515.2,93) scale(0.05,-0.05)" d="M90 0V735H361Q449 735 513.5 709.0Q578 683 613.0 630.0Q648 577 648 497V481Q648 400 612.5 348.0Q577 296 513 270Q510 269 507 268L702 0H536L364 244Q362 244 361 244H232V0ZM232 614V359H376Q415 359 443.5 375.0Q472 391 488.0 420.0Q504 449 504 486Q504 524 488.0 553.0Q472 582 443.5 598.0Q415 614 376 614Z"/></g></svg>
+        <svg class="brand-svg brand-svg-dark" viewBox="0 0 600 150" aria-hidden="true"><g transform="translate(22,15) scale(0.5)"><circle cx="120" cy="120" r="120" fill="#4FD6A0"/><circle cx="120" cy="120" r="106" fill="none" stroke="#0E2B22" stroke-width="3"/><g transform="translate(-2,8)"><circle cx="120" cy="112" r="52" fill="none" stroke="#0E2B22" stroke-width="18"/><path d="M130.3 122.3 L151.5 123.7 L184 176 L131.7 143.5 Z" fill="#0E2B22" stroke="#4FD6A0" stroke-width="5" stroke-linejoin="round"/><line x1="151" y1="143" x2="180" y2="172" stroke="#4FD6A0" stroke-width="2.5"/><circle cx="151" cy="143" r="4.5" fill="#4FD6A0"/></g></g><g fill="#F2F8F5"><path transform="translate(175.0,93) scale(0.05,-0.05)" d="M573 -215Q510 -215 463.5 -199.5Q417 -184 391.0 -143.5Q365 -103 365 -29V-15Q308 -7 261 16Q189 51 141.5 107.5Q94 164 70.5 229.5Q47 295 47 356V378Q47 445 71.0 511.5Q95 578 143.5 632.0Q192 686 264.0 718.5Q336 751 433 751Q529 751 601.0 718.5Q673 686 721.5 632.0Q770 578 794.0 511.5Q818 445 818 378V356Q818 295 794.5 229.5Q771 164 723.5 107.5Q676 51 604 16Q556 -7 497 -15V-38Q497 -69 514.5 -85.5Q532 -102 562 -102H676V-215ZM433 113Q489 113 533.5 133.0Q578 153 609.5 188.5Q641 224 657.5 269.5Q674 315 674 366Q674 421 657.5 467.0Q641 513 609.5 547.0Q578 581 533.0 600.0Q488 619 433 619Q377 619 332.0 600.0Q287 581 255.5 547.0Q224 513 207.5 467.0Q191 421 191 366Q191 315 207.5 269.5Q224 224 255.5 188.5Q287 153 332.0 133.0Q377 113 433 113Z"/><path transform="translate(225.2,93) scale(0.05,-0.05)" d="M92 0V730H234V0Z"/><path transform="translate(248.6,93) scale(0.05,-0.05)" d="M90 0V730H232V125H527V0Z"/><path transform="translate(283.2,93) scale(0.05,-0.05)" d="M254 0 21 730H168L354 118H389L562 730H704L488 0Z"/><path transform="translate(326.6,93) scale(0.05,-0.05)" d="M90 0V730H532V610H229V431H514V311H229V120H540V0Z"/><path transform="translate(363.4,93) scale(0.05,-0.05)" d="M339 -19Q242 -19 175.5 12.0Q109 43 74.0 97.5Q39 152 39 221H178Q178 192 194.0 164.5Q210 137 245.5 120.0Q281 103 339 103Q391 103 426.0 118.0Q461 133 478.0 157.5Q495 182 495 213Q495 252 462.0 275.5Q429 299 360 305L296 310Q191 319 128.5 375.5Q66 432 66 525Q66 595 99.0 645.5Q132 696 191.5 723.5Q251 751 331 751Q414 751 474.0 722.0Q534 693 567.0 640.5Q600 588 600 517H461Q461 547 446.5 572.5Q432 598 403.5 613.5Q375 629 331 629Q289 629 261.0 615.0Q233 601 219.0 577.0Q205 553 205 525Q205 491 230.0 465.5Q255 440 309 436L373 430Q451 424 510.0 397.0Q569 370 601.5 324.0Q634 278 634 213Q634 144 598.0 91.5Q562 39 495.5 10.0Q429 -19 339 -19Z"/><path transform="translate(404.1,93) scale(0.05,-0.05)" d="M234 0V605H23V730H587V605H376V0Z"/><path transform="translate(441.6,93) scale(0.05,-0.05)" d="M433 -19Q334 -19 261.5 16.0Q189 51 141.5 107.5Q94 164 70.5 229.5Q47 295 47 356V378Q47 445 71.0 511.5Q95 578 143.5 632.0Q192 686 264.0 718.5Q336 751 433 751Q529 751 601.0 718.5Q673 686 721.5 632.0Q770 578 794.0 511.5Q818 445 818 378V356Q818 295 794.5 229.5Q771 164 723.5 107.5Q676 51 603.5 16.0Q531 -19 433 -19ZM433 113Q489 113 533.5 133.0Q578 153 609.5 188.5Q641 224 657.5 269.5Q674 315 674 366Q674 421 657.5 467.0Q641 513 609.5 547.0Q578 581 533.0 600.0Q488 619 433 619Q377 619 332.0 600.0Q287 581 255.5 547.0Q224 513 207.5 467.0Q191 421 191 366Q191 315 207.5 269.5Q224 224 255.5 188.5Q287 153 332.0 133.0Q377 113 433 113Z"/><path transform="translate(491.9,93) scale(0.05,-0.05)" d="M92 0V730H234V0Z"/><path transform="translate(515.2,93) scale(0.05,-0.05)" d="M90 0V735H361Q449 735 513.5 709.0Q578 683 613.0 630.0Q648 577 648 497V481Q648 400 612.5 348.0Q577 296 513 270Q510 269 507 268L702 0H536L364 244Q362 244 361 244H232V0ZM232 614V359H376Q415 359 443.5 375.0Q472 391 488.0 420.0Q504 449 504 486Q504 524 488.0 553.0Q472 582 443.5 598.0Q415 614 376 614Z"/></g></svg>
       </span>
-      <span><span class="brand-name">Qilvestoir</span><span class="brand-tagline">Same words. New clothes.</span></span>
     </a>
     <div class="search">
       <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
@@ -4322,7 +4341,7 @@ html.theme-changing,html.theme-changing *,html.theme-changing *::before,html.the
       <kbd aria-hidden="true">/</kbd>
     </div>
     <div class="topbar-actions">
-      <div class="privacy-pill" aria-label="Private: converted on this device; results are deleted after two days"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg><strong>Private</strong></div>
+      <div class="privacy-pill" role="note" aria-label="Local only: files are transcribed on this device, never uploaded; fair copies are deleted after two days" title="Local only - no upload"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg><span>Local only - no upload</span></div>
       <button type="button" class="icon-button theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"></use></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"></use></svg></button>
       <button type="button" class="icon-button quit-toggle" id="quitButton" aria-label="Quit Qilvestoir" title="Quit Qilvestoir"><svg class="icon" aria-hidden="true"><use href="#i-power"></use></svg></button>
     </div>
@@ -4332,19 +4351,18 @@ html.theme-changing,html.theme-changing *,html.theme-changing *::before,html.the
   <main id="home">
     <h1 class="visually-hidden">Qilvestoir tools</h1>
     <section class="results" id="results" aria-labelledby="resultsTitle" hidden>
-      <h2 id="resultsTitle">Your results</h2>
+      <h2 id="resultsTitle"><svg class="icon" aria-hidden="true"><use href="#i-file-out"></use></svg>Fair copies</h2>
       <div class="file-list" id="resultList"></div>
     </section>
     <section class="drop-hero" id="homeDrop" data-group="any" aria-labelledby="homeDropTitle">
       <div class="drop-icon" aria-hidden="true"><svg class="icon"><use href="#i-upload"></use></svg></div>
-      <h2 id="homeDropTitle">Drop any file</h2>
-      <p>Then pick what to turn it into.</p>
-      <button type="button" class="primary" id="homeChoose">Choose files</button>
+      <h2 id="homeDropTitle">Lay your document on the desk</h2>
+      <button type="button" class="primary" id="homeChoose"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>Choose files</button>
       <input id="homeInput" type="file" multiple hidden>
     </section>
     <div class="group-cards" id="groupCards" role="group" aria-label="Tool groups"></div>
     <nav class="groups" id="toolNav" aria-label="Conversion tools"></nav>
-    <p class="empty" id="noResults" role="status" hidden>No tool matches that search.</p>
+    <p class="empty" id="noResults" role="status" hidden><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>No tool matches that search.</p>
   </main>
   <div class="tool-view" id="toolView" hidden>
     <aside class="rail">
@@ -4362,38 +4380,38 @@ html.theme-changing,html.theme-changing *,html.theme-changing *::before,html.the
           <div class="dropzone" id="dropzone">
             <div class="drop-icon" aria-hidden="true"><svg class="icon"><use href="#i-upload"></use></svg></div>
             <h2 id="dropTitle"></h2>
-            <button type="button" class="secondary" id="chooseFiles">Choose files</button>
+            <button type="button" class="secondary" id="chooseFiles"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg><span>Choose files</span></button>
             <div class="drop-formats" id="dropFormats"></div>
           </div>
           <input id="fileInput" type="file" hidden>
           <div class="file-list" id="fileList" hidden></div>
           <div class="tool-options" id="toolOptions" hidden></div>
           <div class="action-row">
-            <button type="button" class="primary" id="runButton" disabled>Convert</button>
-            <button type="button" class="secondary" id="cancelButton" hidden>Cancel</button>
+            <button type="button" class="primary" id="runButton" disabled><svg class="icon" aria-hidden="true"><use href="#i-nib"></use></svg><span>Convert</span></button>
+            <button type="button" class="secondary" id="cancelButton" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>Cancel</button>
             <span class="selection-hint" id="selectionHint"></span>
           </div>
           <div class="status" id="status" role="status" aria-live="polite" hidden></div>
           <div class="progress-card" id="progress" hidden>
-            <div class="progress-heading"><span id="progressLabel">Converting…</span></div>
+            <div class="progress-heading"><svg class="icon" aria-hidden="true"><use href="#i-nib"></use></svg><span id="progressLabel">Transcribing…</span></div>
             <div class="progress-track"><div class="progress-bar"></div></div>
           </div>
           <section class="result-card" id="tableResult" hidden aria-labelledby="tableResultTitle">
-            <div class="result-top"><div class="success-icon"><svg class="icon"><use href="#i-check"></use></svg></div><div><h2 id="tableResultTitle">Table ready</h2><p id="tableMeta"></p></div></div>
+            <div class="result-top"><div class="success-icon"><svg class="icon"><use href="#i-check"></use></svg></div><div><h2 id="tableResultTitle">Done. Your copy is on the desk.</h2><p id="tableMeta"></p></div></div>
             <div class="note" id="tableNotes" hidden></div>
             <div class="result-actions">
               <button type="button" class="primary" id="downloadTable"><svg class="icon"><use href="#i-download"></use></svg>Download Excel</button>
-              <button type="button" class="quiet" id="startOverTable">Reset</button>
+              <button type="button" class="quiet" id="startOverTable"><svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg>Start over</button>
               <div class="ai-controls"><select id="model" aria-label="Local Ollama model" hidden></select><button type="button" class="secondary" id="aiButton" hidden><svg class="icon"><use href="#i-spark"></use></svg>AI re-read</button><span class="ai-hint" id="aiHint"></span></div>
             </div>
-            <div class="table-preview-head"><strong>Editable preview</strong><span>Click to edit · × removes a row</span></div>
+            <div class="table-preview-head"><strong><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg>Editable preview</strong><span>Click to edit · × removes a row</span></div>
             <div class="wrap"><table id="tbl"></table></div>
           </section>
           <section class="result-card" id="fileResult" hidden aria-labelledby="fileResultTitle">
-            <div class="result-top"><div class="success-icon"><svg class="icon"><use href="#i-check"></use></svg></div><div><h2 id="fileResultTitle">Conversion complete</h2><p id="fileMeta"></p></div></div>
+            <div class="result-top"><div class="success-icon"><svg class="icon"><use href="#i-check"></use></svg></div><div><h2 id="fileResultTitle">Done. Your copy is on the desk.</h2><p id="fileMeta"></p></div></div>
             <div class="note" id="fileNote" hidden></div>
             <img class="preview" id="preview" alt="Converted page preview" hidden>
-            <div class="result-actions"><a class="primary" id="downloadFile" download><svg class="icon"><use href="#i-download"></use></svg><span id="downloadLabel">Download file</span></a><button type="button" class="quiet" id="startOverFile">Convert another</button></div>
+            <div class="result-actions"><a class="primary" id="downloadFile" download><svg class="icon"><use href="#i-download"></use></svg><span id="downloadLabel">Download file</span></a><button type="button" class="quiet" id="startOverFile"><svg class="icon" aria-hidden="true"><use href="#i-file-plus"></use></svg>Transcribe another</button></div>
           </section>
           <section class="result-card" id="zipResult" hidden aria-labelledby="zipResultTitle">
             <div class="result-top"><div class="success-icon"><svg class="icon"><use href="#i-check"></use></svg></div><div><h2 id="zipResultTitle">Inside this ZIP</h2><p id="zipMeta"></p></div></div>
@@ -4435,56 +4453,56 @@ const PICTURE_TYPES=".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.avif,.heic,.heif";
 const PICTURE_NAMES="PNG, JPG, WEBP, AVIF, HEIC, TIFF, BMP";
 const OFFICE_TYPES=".pptx,.ppt,.doc,.xls,.odt,.ods,.odp,.rtf";
 const TOOLS={
-  anyAny:{group:"convert",name:"Any file",title:"Convert any file",icon:"swap",accept:"",formats:"Documents, pictures, video, audio, e-books, data",drop:"Drop any file",multiple:true,minFiles:1,ordered:true,description:"Drop files, then pick what to turn them into.",action:"Convert",choices:list=>anyChoices(list)},
-  docx:{group:"convert",name:"PDF to Word",title:"PDF to Word",icon:"word",accept:".pdf",formats:"PDF",drop:"Drop PDF",description:"Create an editable Word document.",action:"Convert to Word"},
-  xlsx:{group:"convert",name:"PDF to Excel",title:"PDF to Excel",icon:"table",accept:".pdf,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff",formats:"PDF, PNG, JPG, WEBP, BMP, TIFF",drop:"Drop PDF or image",description:"Extract tables into editable Excel.",action:"Extract table"},
-  pptx:{group:"convert",name:"PDF to PowerPoint",title:"PDF to PowerPoint",icon:"slides",accept:".pdf",formats:"PDF",drop:"Drop PDF",description:"One widescreen slide per page.",action:"Convert to PowerPoint"},
-  pdfImage:{group:"convert",name:"PDF to image",title:"PDF to Image",icon:"image",accept:".pdf",formats:"PDF",drop:"Drop PDF",keywords:"jpg jpeg png tiff bmp pictures",description:"Save pages as JPG, PNG, TIFF or BMP, or pull out the pictures inside.",action:"Convert",choices:()=>PDF_IMAGE_CHOICES},
-  pdfText:{group:"convert",name:"PDF to text",title:"PDF to Text",icon:"text",accept:".pdf",formats:"PDF",drop:"Drop PDF",keywords:"txt markdown html csv json",description:"Save as Text, Markdown, HTML, CSV or JSON.",action:"Convert",choices:()=>PDF_TEXT_CHOICES},
-  anyPdf:{group:"convert",name:"Any to PDF",title:"Any to PDF",icon:"file-plus",accept:".docx,.xlsx,.csv,.txt,.text,.json,.md,.markdown,.html,.htm,.epub,"+OFFICE_TYPES+","+PICTURE_TYPES,formats:"Word, Excel, PowerPoint, Pictures, Text, HTML, EPUB",drop:"Drop files",keywords:"word to pdf excel to pdf powerpoint to pdf image to pdf docx xlsx pptx jpg png",description:"Make one PDF from documents and pictures.",action:"Create PDF",endpoint:"api/any-to-pdf",send:"form",multiple:true,minFiles:1,ordered:true},
-  imageExcel:{group:"convert",name:"Image to Excel",title:"Image to Excel",icon:"table",accept:".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff",formats:"PNG, JPG, WEBP, BMP, TIFF",drop:"Drop image",keywords:"table ocr photo",description:"Read a table in a picture into Excel.",action:"Extract table"},
-  imageConvert:{group:"convert",name:"Convert image",title:"Convert Image Formats",icon:"swap",accept:".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.avif,.heic,.heif",formats:"PNG, JPG, WEBP, AVIF, HEIC, TIFF, BMP",drop:"Drop images",description:"Convert one or many images to a new format.",action:"Convert images",multiple:true,minFiles:1,options:"image"},
-  videoConvert:{group:"convert",name:"Convert video",title:"Convert Video",icon:"video",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Drop video",description:"Convert to MP4, WebM, MOV or MKV.",action:"Convert video",endpoint:"api/video-convert",options:"videoFormat"},
-  videoGif:{group:"convert",name:"Video to GIF",title:"Video to GIF",icon:"film",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Drop video",description:"Turn a short clip into an animated GIF.",action:"Make GIF",endpoint:"api/video-gif",options:"gif"},
-  videoFrames:{group:"convert",name:"Video to pictures",title:"Video to Pictures",icon:"image",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Drop video",description:"Save a picture every few seconds.",action:"Save pictures",endpoint:"api/video-frames",fields:[{header:"X-Every",label:"One picture every",options:[["1","1 second"],["5","5 seconds"],["10","10 seconds"],["30","30 seconds"],["60","1 minute"]],value:"5"}]},
-  extractAudio:{group:"convert",name:"Video to audio",title:"Video to Audio",icon:"music",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Drop video",description:"Save the sound of a video.",action:"Extract audio",endpoint:"api/audio-convert",options:"audioFormat"},
-  audioConvert:{group:"convert",name:"Audio to Any",title:"Audio to Any",icon:"music",accept:AUDIO_TYPES,formats:"MP3, M4A, WAV, OGG, FLAC",drop:"Drop audio",description:"Convert to MP3, M4A, WAV, OGG or FLAC.",action:"Convert audio",endpoint:"api/audio-convert",options:"audioFormat"},
-  dataConvert:{group:"convert",name:"Data to Any",title:"Data to Any",icon:"table",accept:".csv,.tsv,.xlsx,.json,.xml",formats:"CSV, TSV, XLSX, JSON, XML",drop:"Drop data file",keywords:"excel spreadsheet",description:"Switch between CSV, Excel, JSON, XML and TSV.",action:"Convert",choices:list=>DATA_CHOICES[fileKind(list[0].name)]},
-  subtitles:{group:"convert",name:"Subtitles to Any",title:"Subtitles to Any",icon:"text",accept:".srt,.vtt",formats:"SRT, VTT",drop:"Drop subtitle file",description:"SRT to VTT, or VTT to SRT.",action:"Convert",endpoint:"api/subtitles",send:"form"},
+  anyAny:{group:"convert",name:"Any file",title:"Convert any file",icon:"swap",accept:"",formats:"Documents, pictures, video, audio, e-books, data",drop:"Lay your document on the desk",multiple:true,minFiles:1,ordered:true,description:"Drop files, then pick what to turn them into.",action:"Convert",choices:list=>anyChoices(list)},
+  docx:{group:"convert",name:"PDF to Word",title:"PDF to Word",icon:"word",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",description:"Create an editable Word document.",action:"Convert to Word"},
+  xlsx:{group:"convert",name:"PDF to Excel",title:"PDF to Excel",icon:"table",accept:".pdf,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff",formats:"PDF, PNG, JPG, WEBP, BMP, TIFF",drop:"Lay your PDF or image on the desk",description:"Extract tables into editable Excel.",action:"Extract table"},
+  pptx:{group:"convert",name:"PDF to PowerPoint",title:"PDF to PowerPoint",icon:"slides",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",description:"One widescreen slide per page.",action:"Convert to PowerPoint"},
+  pdfImage:{group:"convert",name:"PDF to image",title:"PDF to Image",icon:"image",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",keywords:"jpg jpeg png tiff bmp pictures",description:"Save pages as JPG, PNG, TIFF or BMP, or pull out the pictures inside.",action:"Convert",choices:()=>PDF_IMAGE_CHOICES},
+  pdfText:{group:"convert",name:"PDF to text",title:"PDF to Text",icon:"text",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",keywords:"txt markdown html csv json",description:"Save as Text, Markdown, HTML, CSV or JSON.",action:"Convert",choices:()=>PDF_TEXT_CHOICES},
+  anyPdf:{group:"convert",name:"Any to PDF",title:"Any to PDF",icon:"file-plus",accept:".docx,.xlsx,.csv,.txt,.text,.json,.md,.markdown,.html,.htm,.epub,"+OFFICE_TYPES+","+PICTURE_TYPES,formats:"Word, Excel, PowerPoint, Pictures, Text, HTML, EPUB",drop:"Lay your files on the desk",keywords:"word to pdf excel to pdf powerpoint to pdf image to pdf docx xlsx pptx jpg png",description:"Make one PDF from documents and pictures.",action:"Create PDF",endpoint:"api/any-to-pdf",send:"form",multiple:true,minFiles:1,ordered:true},
+  imageExcel:{group:"convert",name:"Image to Excel",title:"Image to Excel",icon:"table",accept:".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff",formats:"PNG, JPG, WEBP, BMP, TIFF",drop:"Lay your image on the desk",keywords:"table ocr photo",description:"Read a table in a picture into Excel.",action:"Extract table"},
+  imageConvert:{group:"convert",name:"Convert image",title:"Convert Image Formats",icon:"swap",accept:".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.avif,.heic,.heif",formats:"PNG, JPG, WEBP, AVIF, HEIC, TIFF, BMP",drop:"Lay your images on the desk",description:"Convert one or many images to a new format.",action:"Convert images",multiple:true,minFiles:1,options:"image"},
+  videoConvert:{group:"convert",name:"Convert video",title:"Convert Video",icon:"video",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Lay your video on the desk",description:"Convert to MP4, WebM, MOV or MKV.",action:"Convert video",endpoint:"api/video-convert",options:"videoFormat"},
+  videoGif:{group:"convert",name:"Video to GIF",title:"Video to GIF",icon:"film",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Lay your video on the desk",description:"Turn a short clip into an animated GIF.",action:"Make GIF",endpoint:"api/video-gif",options:"gif"},
+  videoFrames:{group:"convert",name:"Video to pictures",title:"Video to Pictures",icon:"image",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Lay your video on the desk",description:"Save a picture every few seconds.",action:"Save pictures",endpoint:"api/video-frames",fields:[{header:"X-Every",label:"One picture every",options:[["1","1 second"],["5","5 seconds"],["10","10 seconds"],["30","30 seconds"],["60","1 minute"]],value:"5"}]},
+  extractAudio:{group:"convert",name:"Video to audio",title:"Video to Audio",icon:"music",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Lay your video on the desk",description:"Save the sound of a video.",action:"Extract audio",endpoint:"api/audio-convert",options:"audioFormat"},
+  audioConvert:{group:"convert",name:"Audio to Any",title:"Audio to Any",icon:"music",accept:AUDIO_TYPES,formats:"MP3, M4A, WAV, OGG, FLAC",drop:"Lay your audio on the desk",description:"Convert to MP3, M4A, WAV, OGG or FLAC.",action:"Convert audio",endpoint:"api/audio-convert",options:"audioFormat"},
+  dataConvert:{group:"convert",name:"Data to Any",title:"Data to Any",icon:"table",accept:".csv,.tsv,.xlsx,.json,.xml",formats:"CSV, TSV, XLSX, JSON, XML",drop:"Lay your data file on the desk",keywords:"excel spreadsheet",description:"Switch between CSV, Excel, JSON, XML and TSV.",action:"Convert",choices:list=>DATA_CHOICES[fileKind(list[0].name)]},
+  subtitles:{group:"convert",name:"Subtitles to Any",title:"Subtitles to Any",icon:"text",accept:".srt,.vtt",formats:"SRT, VTT",drop:"Lay your subtitle file on the desk",description:"SRT to VTT, or VTT to SRT.",action:"Convert",endpoint:"api/subtitles",send:"form"},
   qrCode:{group:"convert",name:"Text to QR",title:"Text to QR",icon:"bmp",accept:"",formats:"Link, Text",noFile:true,description:"Turn a link or text into a QR code.",action:"Make QR code",endpoint:"api/qr",fields:[{header:"",id:"qrText",label:"Link or text",value:"",placeholder:"https://example.com"},{header:"X-Format",label:"Save as",options:[["png","PNG"],["svg","SVG"]]}]},
-  split:{group:"edit",name:"Split PDF",title:"Split PDF Pages",icon:"split",accept:".pdf",formats:"PDF",drop:"Drop PDF",description:"Save each page as a separate PDF in one ZIP.",action:"Split PDF"},
-  extract:{group:"edit",name:"Extract pages",title:"Extract PDF Pages",icon:"extract",accept:".pdf",formats:"PDF",drop:"Drop PDF",description:"Keep only the pages you choose.",action:"Extract pages",options:"pages"},
-  delete:{group:"edit",name:"Delete pages",title:"Delete PDF Pages",icon:"trash",accept:".pdf",formats:"PDF",drop:"Drop PDF",description:"Remove selected pages and keep the rest.",action:"Delete pages",options:"pages"},
-  reorder:{group:"edit",name:"Reorder pages",title:"Reorder PDF Pages",icon:"reorder",accept:".pdf",formats:"PDF",drop:"Drop PDF",description:"Arrange every page in a new order.",action:"Reorder pages",options:"reorder"},
-  rotate:{group:"edit",name:"Rotate pages",title:"Rotate PDF Pages",icon:"rotate",accept:".pdf",formats:"PDF",drop:"Drop PDF",description:"Turn every page clockwise.",action:"Rotate PDF",options:"rotation"},
-  pdfCrop:{group:"edit",name:"Crop PDF",title:"Crop PDF Pages",icon:"resize",accept:".pdf",formats:"PDF",drop:"Drop PDF",description:"Cut the edges off every page.",action:"Crop PDF",endpoint:"api/crop-pdf",send:"form",fields:["Left","Top","Right","Bottom"].map(side=>({header:`X-${side}`,label:`Cut from ${side.toLowerCase()} (%)`,value:"",placeholder:"0"}))},
-  pageNumbers:{group:"edit",name:"Page numbers",title:"Add Page Numbers",icon:"numbers",accept:".pdf",formats:"PDF",drop:"Drop PDF",description:"Place page numbers in the footer of every page.",action:"Add page numbers",options:"pageNumbers"},
-  imageResize:{group:"edit",name:"Resize image",title:"Resize Images",icon:"resize",accept:".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.avif,.heic,.heif",formats:"PNG, JPG, WEBP, AVIF, HEIC, TIFF, BMP",drop:"Drop images",multiple:true,minFiles:1,description:"Shrink pictures to fit a size.",action:"Resize",endpoint:"api/image-resize",options:"resize"},
-  imageCrop:{group:"edit",name:"Crop image",title:"Crop Images",icon:"resize",accept:PICTURE_TYPES,formats:PICTURE_NAMES,drop:"Drop images",multiple:true,minFiles:1,description:"Cut the edges off pictures.",action:"Crop",endpoint:"api/image-crop",fields:["Left","Top","Right","Bottom"].map(side=>({header:`X-${side}`,label:`Cut from ${side.toLowerCase()} (%)`,value:"",placeholder:"0"}))},
-  imageRotate:{group:"edit",name:"Rotate image",title:"Rotate or Flip Images",icon:"rotate",accept:PICTURE_TYPES,formats:PICTURE_NAMES,drop:"Drop images",multiple:true,minFiles:1,keywords:"flip mirror",description:"Turn or mirror pictures.",action:"Rotate",endpoint:"api/image-rotate",fields:[{header:"X-Turn",label:"Turn",options:[["90","Right 90°"],["270","Left 90°"],["180","Upside down"],["flip-h","Mirror sideways"],["flip-v","Mirror up and down"]]}]},
-  videoTrim:{group:"edit",name:"Trim video",title:"Trim Video",icon:"split",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Drop video",description:"Keep one part of a video.",action:"Trim video",endpoint:"api/video-trim",options:"trim"},
-  videoRotate:{group:"edit",name:"Rotate video",title:"Rotate or Flip Video",icon:"rotate",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Drop video",keywords:"flip mirror",description:"Turn or mirror a video.",action:"Rotate video",endpoint:"api/video-rotate",fields:[{header:"X-Turn",label:"Turn",options:[["90","Right 90°"],["270","Left 90°"],["180","Upside down"],["flip-h","Mirror sideways"],["flip-v","Mirror up and down"]]}]},
-  videoSpeed:{group:"edit",name:"Video speed",title:"Change Video Speed",icon:"film",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Drop video",keywords:"slow fast",description:"Make a video slower or faster.",action:"Change speed",endpoint:"api/video-speed",fields:[{header:"X-Speed",label:"Speed",options:[["0.5","0.5×"],["0.75","0.75×"],["1.25","1.25×"],["1.5","1.5×"],["2","2×"],["4","4×"]],value:"2"}]},
-  videoMute:{group:"edit",name:"Mute video",title:"Remove Video Sound",icon:"mute",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Drop video",description:"Remove the sound without re-encoding.",action:"Remove sound",endpoint:"api/video-mute"},
-  audioTrim:{group:"edit",name:"Trim audio",title:"Trim Audio",icon:"split",accept:AUDIO_TYPES,formats:"MP3, M4A, WAV, OGG, FLAC",drop:"Drop audio",description:"Keep one part of a recording.",action:"Trim audio",endpoint:"api/audio-trim",options:"trim"},
-  audioVolume:{group:"edit",name:"Change volume",title:"Change Audio Volume",icon:"music",accept:AUDIO_TYPES,formats:"MP3, M4A, WAV, OGG, FLAC",drop:"Drop audio",keywords:"loudness louder quieter normalize",description:"Make audio louder or quieter, or even it out.",action:"Change volume",endpoint:"api/audio-volume",fields:[{header:"X-Change",label:"Volume",options:[["loudness","Even out loudness"],["5","Louder"],["10","Much louder"],["-5","Quieter"],["-10","Much quieter"]]}]},
-  compress:{group:"compress",name:"Compress PDF",title:"Compress PDF",icon:"compress",accept:".pdf",formats:"PDF",drop:"Drop PDF",description:"Shrink pictures and remove duplicate data.",action:"Compress PDF",options:"compress",targets:[1,5,10]},
-  imageCompress:{group:"compress",name:"Compress image",title:"Compress Images",icon:"compress",accept:".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.avif,.heic,.heif",formats:"PNG, JPG, WEBP, AVIF, HEIC, TIFF, BMP",drop:"Drop images",multiple:true,minFiles:1,description:"Make picture files smaller.",action:"Compress",endpoint:"api/image-compress",options:"compress",targets:[0.5,1,2]},
-  videoCompress:{group:"compress",name:"Compress video",title:"Compress Video",icon:"compress",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Drop video",description:"Make a smaller MP4.",action:"Compress video",endpoint:"api/video-compress",options:"compress",targets:[10,25,100]},
-  audioCompress:{group:"compress",name:"Compress audio",title:"Compress Audio",icon:"music",accept:AUDIO_TYPES,formats:"MP3, M4A, WAV, OGG, FLAC",drop:"Drop audio",description:"Make recordings smaller.",action:"Compress audio",endpoint:"api/audio-compress",options:"compress"},
-  officeCompress:{group:"compress",name:"Compress Office",title:"Compress Word, PowerPoint or Excel",icon:"slides",accept:".docx,.pptx,.xlsx",formats:"DOCX, PPTX, XLSX",drop:"Drop document",keywords:"word powerpoint excel",description:"Shrink the pictures inside. The file stays editable.",action:"Compress",endpoint:"api/office-compress",options:"compress",form:true},
-  gifCompress:{group:"compress",name:"Compress GIF",title:"Compress GIF",icon:"film",accept:".gif",formats:"GIF",drop:"Drop GIF",description:"Fewer colours, frames and pixels.",action:"Compress GIF",endpoint:"api/video-compress-gif",options:"compress"},
-  zipMake:{group:"compress",name:"Make ZIP or 7z",title:"Make a ZIP or 7z",icon:"compress",accept:"",formats:"Any files",drop:"Drop files",multiple:true,minFiles:1,keywords:"archive password",description:"Pack files together, with a password if you like.",action:"Make archive",endpoint:"api/zip",fields:[{header:"X-Format",label:"Type",options:[["zip","ZIP"],["7z","7z (often smaller)"]]},{header:"X-Password",label:"Password (optional)",type:"password",value:""}]},
-  zipOpen:{group:"compress",name:"Open ZIP or 7z",title:"Open a ZIP or 7z",icon:"file-out",accept:".zip,.7z",formats:"ZIP, 7Z",drop:"Drop ZIP or 7z",keywords:"unzip extract",description:"See and save the files inside. A plain ZIP stays in your browser.",action:"Open",local:true,fields:[{header:"X-Password",label:"Password (only if locked)",type:"password",value:""}]},
-  merge:{group:"combine",name:"Merge PDF",title:"Merge PDFs",icon:"merge",accept:".pdf",formats:"PDF",drop:"Drop PDFs",description:"Combine PDFs in your chosen order.",action:"Merge PDFs",multiple:true,minFiles:2,ordered:true},
-  joinImages:{group:"combine",name:"Join pictures",title:"Join Pictures",icon:"merge",accept:PICTURE_TYPES,formats:PICTURE_NAMES,drop:"Drop pictures",multiple:true,minFiles:2,ordered:true,keywords:"combine collage",description:"Put pictures together into one.",action:"Join pictures",endpoint:"api/image-join",fields:[{header:"X-Direction",label:"Place them",options:[["vertical","One under another"],["horizontal","Side by side"]]}]},
-  picturesGif:{group:"combine",name:"Pictures to GIF",title:"Pictures to GIF",icon:"film",accept:PICTURE_TYPES,formats:PICTURE_NAMES,drop:"Drop pictures",multiple:true,minFiles:2,ordered:true,keywords:"animation",description:"Make an animated GIF from pictures.",action:"Make GIF",endpoint:"api/pictures-to-gif",fields:[{header:"X-Seconds",label:"Seconds per picture",value:"0.5"}]},
-  videoJoin:{group:"combine",name:"Join videos",title:"Join Videos",icon:"merge",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Drop videos",multiple:true,minFiles:2,ordered:true,join:true,keywords:"merge combine",description:"Put clips one after another.",action:"Join videos",endpoint:"api/video-join"},
-  audioJoin:{group:"combine",name:"Join audio",title:"Join Audio",icon:"merge",accept:AUDIO_TYPES,formats:"MP3, M4A, WAV, OGG, FLAC",drop:"Drop recordings",multiple:true,minFiles:2,ordered:true,join:true,keywords:"merge combine",description:"Put recordings one after another.",action:"Join audio",endpoint:"api/audio-join",fields:[{header:"X-Format",label:"Save as",options:[["mp3","MP3"],["m4a","M4A"],["wav","WAV"],["ogg","OGG"],["flac","FLAC"]]}]},
-  lock:{group:"protect",name:"Add password",title:"Add a PDF Password",icon:"lock",accept:".pdf",formats:"PDF",drop:"Drop PDF",keywords:"protect encrypt",description:"Lock a PDF with a password.",action:"Lock PDF",endpoint:"api/lock-pdf",send:"form",fields:[{header:"X-Password",label:"New password",type:"password",value:""}]},
-  unlock:{group:"protect",name:"Remove password",title:"Remove a PDF Password",icon:"lock",accept:".pdf",formats:"PDF",drop:"Drop PDF",keywords:"unlock decrypt",description:"Unlock a PDF whose password you know.",action:"Unlock PDF",endpoint:"api/unlock-pdf",send:"form",fields:[{header:"X-Password",label:"Current password",type:"password",value:""}]},
-  watermark:{group:"protect",name:"Add watermark",title:"Watermark PDF",icon:"watermark",accept:".pdf",formats:"PDF",drop:"Drop PDF",description:"Add a diagonal text watermark to every page.",action:"Add watermark",options:"watermark"},
-  imageStrip:{group:"protect",name:"Remove photo info",title:"Remove Photo Metadata",icon:"eraser",accept:".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.avif,.heic,.heif",formats:"PNG, JPG, WEBP, AVIF, HEIC, TIFF, BMP",drop:"Drop images",multiple:true,minFiles:1,description:"Remove location and camera details.",action:"Remove metadata",endpoint:"api/image-strip"}
+  split:{group:"edit",name:"Split PDF",title:"Split PDF Pages",icon:"split",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",description:"Save each page as a separate PDF in one ZIP.",action:"Split PDF"},
+  extract:{group:"edit",name:"Extract pages",title:"Extract PDF Pages",icon:"extract",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",description:"Keep only the pages you choose.",action:"Extract pages",options:"pages"},
+  delete:{group:"edit",name:"Delete pages",title:"Delete PDF Pages",icon:"trash",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",description:"Remove selected pages and keep the rest.",action:"Delete pages",options:"pages"},
+  reorder:{group:"edit",name:"Reorder pages",title:"Reorder PDF Pages",icon:"reorder",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",description:"Arrange every page in a new order.",action:"Reorder pages",options:"reorder"},
+  rotate:{group:"edit",name:"Rotate pages",title:"Rotate PDF Pages",icon:"rotate",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",description:"Turn every page clockwise.",action:"Rotate PDF",options:"rotation"},
+  pdfCrop:{group:"edit",name:"Crop PDF",title:"Crop PDF Pages",icon:"resize",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",description:"Cut the edges off every page.",action:"Crop PDF",endpoint:"api/crop-pdf",send:"form",fields:["Left","Top","Right","Bottom"].map(side=>({header:`X-${side}`,label:`Cut from ${side.toLowerCase()} (%)`,value:"",placeholder:"0"}))},
+  pageNumbers:{group:"edit",name:"Page numbers",title:"Add Page Numbers",icon:"numbers",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",description:"Place page numbers in the footer of every page.",action:"Add page numbers",options:"pageNumbers"},
+  imageResize:{group:"edit",name:"Resize image",title:"Resize Images",icon:"resize",accept:".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.avif,.heic,.heif",formats:"PNG, JPG, WEBP, AVIF, HEIC, TIFF, BMP",drop:"Lay your images on the desk",multiple:true,minFiles:1,description:"Shrink pictures to fit a size.",action:"Resize",endpoint:"api/image-resize",options:"resize"},
+  imageCrop:{group:"edit",name:"Crop image",title:"Crop Images",icon:"resize",accept:PICTURE_TYPES,formats:PICTURE_NAMES,drop:"Lay your images on the desk",multiple:true,minFiles:1,description:"Cut the edges off pictures.",action:"Crop",endpoint:"api/image-crop",fields:["Left","Top","Right","Bottom"].map(side=>({header:`X-${side}`,label:`Cut from ${side.toLowerCase()} (%)`,value:"",placeholder:"0"}))},
+  imageRotate:{group:"edit",name:"Rotate image",title:"Rotate or Flip Images",icon:"rotate",accept:PICTURE_TYPES,formats:PICTURE_NAMES,drop:"Lay your images on the desk",multiple:true,minFiles:1,keywords:"flip mirror",description:"Turn or mirror pictures.",action:"Rotate",endpoint:"api/image-rotate",fields:[{header:"X-Turn",label:"Turn",options:[["90","Right 90°"],["270","Left 90°"],["180","Upside down"],["flip-h","Mirror sideways"],["flip-v","Mirror up and down"]]}]},
+  videoTrim:{group:"edit",name:"Trim video",title:"Trim Video",icon:"split",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Lay your video on the desk",description:"Keep one part of a video.",action:"Trim video",endpoint:"api/video-trim",options:"trim"},
+  videoRotate:{group:"edit",name:"Rotate video",title:"Rotate or Flip Video",icon:"rotate",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Lay your video on the desk",keywords:"flip mirror",description:"Turn or mirror a video.",action:"Rotate video",endpoint:"api/video-rotate",fields:[{header:"X-Turn",label:"Turn",options:[["90","Right 90°"],["270","Left 90°"],["180","Upside down"],["flip-h","Mirror sideways"],["flip-v","Mirror up and down"]]}]},
+  videoSpeed:{group:"edit",name:"Video speed",title:"Change Video Speed",icon:"film",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Lay your video on the desk",keywords:"slow fast",description:"Make a video slower or faster.",action:"Change speed",endpoint:"api/video-speed",fields:[{header:"X-Speed",label:"Speed",options:[["0.5","0.5×"],["0.75","0.75×"],["1.25","1.25×"],["1.5","1.5×"],["2","2×"],["4","4×"]],value:"2"}]},
+  videoMute:{group:"edit",name:"Mute video",title:"Remove Video Sound",icon:"mute",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Lay your video on the desk",description:"Remove the sound without re-encoding.",action:"Remove sound",endpoint:"api/video-mute"},
+  audioTrim:{group:"edit",name:"Trim audio",title:"Trim Audio",icon:"split",accept:AUDIO_TYPES,formats:"MP3, M4A, WAV, OGG, FLAC",drop:"Lay your audio on the desk",description:"Keep one part of a recording.",action:"Trim audio",endpoint:"api/audio-trim",options:"trim"},
+  audioVolume:{group:"edit",name:"Change volume",title:"Change Audio Volume",icon:"music",accept:AUDIO_TYPES,formats:"MP3, M4A, WAV, OGG, FLAC",drop:"Lay your audio on the desk",keywords:"loudness louder quieter normalize",description:"Make audio louder or quieter, or even it out.",action:"Change volume",endpoint:"api/audio-volume",fields:[{header:"X-Change",label:"Volume",options:[["loudness","Even out loudness"],["5","Louder"],["10","Much louder"],["-5","Quieter"],["-10","Much quieter"]]}]},
+  compress:{group:"compress",name:"Compress PDF",title:"Compress PDF",icon:"compress",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",description:"Shrink pictures and remove duplicate data.",action:"Compress PDF",options:"compress",targets:[1,5,10]},
+  imageCompress:{group:"compress",name:"Compress image",title:"Compress Images",icon:"compress",accept:".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.avif,.heic,.heif",formats:"PNG, JPG, WEBP, AVIF, HEIC, TIFF, BMP",drop:"Lay your images on the desk",multiple:true,minFiles:1,description:"Make picture files smaller.",action:"Compress",endpoint:"api/image-compress",options:"compress",targets:[0.5,1,2]},
+  videoCompress:{group:"compress",name:"Compress video",title:"Compress Video",icon:"compress",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Lay your video on the desk",description:"Make a smaller MP4.",action:"Compress video",endpoint:"api/video-compress",options:"compress",targets:[10,25,100]},
+  audioCompress:{group:"compress",name:"Compress audio",title:"Compress Audio",icon:"music",accept:AUDIO_TYPES,formats:"MP3, M4A, WAV, OGG, FLAC",drop:"Lay your audio on the desk",description:"Make recordings smaller.",action:"Compress audio",endpoint:"api/audio-compress",options:"compress"},
+  officeCompress:{group:"compress",name:"Compress Office",title:"Compress Word, PowerPoint or Excel",icon:"slides",accept:".docx,.pptx,.xlsx",formats:"DOCX, PPTX, XLSX",drop:"Lay your document on the desk",keywords:"word powerpoint excel",description:"Shrink the pictures inside. The file stays editable.",action:"Compress",endpoint:"api/office-compress",options:"compress",form:true},
+  gifCompress:{group:"compress",name:"Compress GIF",title:"Compress GIF",icon:"film",accept:".gif",formats:"GIF",drop:"Lay your GIF on the desk",description:"Fewer colours, frames and pixels.",action:"Compress GIF",endpoint:"api/video-compress-gif",options:"compress"},
+  zipMake:{group:"compress",name:"Make ZIP or 7z",title:"Make a ZIP or 7z",icon:"compress",accept:"",formats:"Any files",drop:"Lay your files on the desk",multiple:true,minFiles:1,keywords:"archive password",description:"Pack files together, with a password if you like.",action:"Make archive",endpoint:"api/zip",fields:[{header:"X-Format",label:"Type",options:[["zip","ZIP"],["7z","7z (often smaller)"]]},{header:"X-Password",label:"Password (optional)",type:"password",value:""}]},
+  zipOpen:{group:"compress",name:"Open ZIP or 7z",title:"Open a ZIP or 7z",icon:"file-out",accept:".zip,.7z",formats:"ZIP, 7Z",drop:"Lay your ZIP or 7z on the desk",keywords:"unzip extract",description:"See and save the files inside. A plain ZIP stays in your browser.",action:"Open",local:true,fields:[{header:"X-Password",label:"Password (only if locked)",type:"password",value:""}]},
+  merge:{group:"combine",name:"Merge PDF",title:"Merge PDFs",icon:"merge",accept:".pdf",formats:"PDF",drop:"Lay your PDFs on the desk",description:"Combine PDFs in your chosen order.",action:"Merge PDFs",multiple:true,minFiles:2,ordered:true},
+  joinImages:{group:"combine",name:"Join pictures",title:"Join Pictures",icon:"merge",accept:PICTURE_TYPES,formats:PICTURE_NAMES,drop:"Lay your pictures on the desk",multiple:true,minFiles:2,ordered:true,keywords:"combine collage",description:"Put pictures together into one.",action:"Join pictures",endpoint:"api/image-join",fields:[{header:"X-Direction",label:"Place them",options:[["vertical","One under another"],["horizontal","Side by side"]]}]},
+  picturesGif:{group:"combine",name:"Pictures to GIF",title:"Pictures to GIF",icon:"film",accept:PICTURE_TYPES,formats:PICTURE_NAMES,drop:"Lay your pictures on the desk",multiple:true,minFiles:2,ordered:true,keywords:"animation",description:"Make an animated GIF from pictures.",action:"Make GIF",endpoint:"api/pictures-to-gif",fields:[{header:"X-Seconds",label:"Seconds per picture",value:"0.5"}]},
+  videoJoin:{group:"combine",name:"Join videos",title:"Join Videos",icon:"merge",accept:VIDEO_TYPES,formats:"MP4, MOV, MKV, WEBM, AVI",drop:"Lay your videos on the desk",multiple:true,minFiles:2,ordered:true,join:true,keywords:"merge combine",description:"Put clips one after another.",action:"Join videos",endpoint:"api/video-join"},
+  audioJoin:{group:"combine",name:"Join audio",title:"Join Audio",icon:"merge",accept:AUDIO_TYPES,formats:"MP3, M4A, WAV, OGG, FLAC",drop:"Lay your recordings on the desk",multiple:true,minFiles:2,ordered:true,join:true,keywords:"merge combine",description:"Put recordings one after another.",action:"Join audio",endpoint:"api/audio-join",fields:[{header:"X-Format",label:"Save as",options:[["mp3","MP3"],["m4a","M4A"],["wav","WAV"],["ogg","OGG"],["flac","FLAC"]]}]},
+  lock:{group:"protect",name:"Add password",title:"Add a PDF Password",icon:"lock",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",keywords:"protect encrypt",description:"Lock a PDF with a password.",action:"Lock PDF",endpoint:"api/lock-pdf",send:"form",fields:[{header:"X-Password",label:"New password",type:"password",value:""}]},
+  unlock:{group:"protect",name:"Remove password",title:"Remove a PDF Password",icon:"lock",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",keywords:"unlock decrypt",description:"Unlock a PDF whose password you know.",action:"Unlock PDF",endpoint:"api/unlock-pdf",send:"form",fields:[{header:"X-Password",label:"Current password",type:"password",value:""}]},
+  watermark:{group:"protect",name:"Add watermark",title:"Watermark PDF",icon:"watermark",accept:".pdf",formats:"PDF",drop:"Lay your PDF on the desk",description:"Add a diagonal text watermark to every page.",action:"Add watermark",options:"watermark"},
+  imageStrip:{group:"protect",name:"Remove photo info",title:"Remove Photo Metadata",icon:"eraser",accept:".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.avif,.heic,.heif",formats:"PNG, JPG, WEBP, AVIF, HEIC, TIFF, BMP",drop:"Lay your images on the desk",multiple:true,minFiles:1,description:"Remove location and camera details.",action:"Remove metadata",endpoint:"api/image-strip"}
 };
 // One "X to Any" card for several tools; buttons on its page pick which one.
 const FAMILIES=[
@@ -4698,13 +4716,16 @@ function revealGroup(panel){
 }
 
 function setStatus(message="",type=""){
-  const status=$("#status");status.textContent=message;status.className=`status ${type}`.trim();status.hidden=!message;
+  const status=$("#status");status.textContent="";status.className=`status ${type}`.trim();status.hidden=!message;
   status.setAttribute("role",type==="error"?"alert":"status");
+  if(!message)return;
+  const mark=document.createElement("span");mark.className="status-icon";mark.innerHTML=icon(type==="error"?"alert":type==="success"?"check":"info");
+  status.append(mark,document.createTextNode(message));
 }
 function renderModes(tool,id){
   const box=$("#modeTabs");box.hidden=!tool.family;box.innerHTML="";
   if(!tool.family)return;
-  const title=document.createElement("div"),row=document.createElement("div");title.className="choice-title";title.textContent="Turn into";row.className="choice-grid";
+  const title=document.createElement("div"),row=document.createElement("div");title.className="choice-title";title.innerHTML=icon("swap")+"<span>Turn into</span>";row.className="choice-grid";
   tool.family.members.forEach(([member,label])=>{
     const button=document.createElement("button");button.type="button";button.className="secondary size";button.textContent=label;button.dataset.mode=member;
     button.setAttribute("aria-pressed",String(member===id));button.onclick=()=>switchMode(member);row.append(button);
@@ -4722,12 +4743,12 @@ function setTool(id){
   $("#cancelButton").hidden=true;$("#chooseFiles").disabled=false;fileInput.disabled=false;$("#progress").hidden=true;
   currentTool=id;files=[];resetWorkspace();
   const tool=TOOLS[id],group=GROUPS.find(item=>item.id===tool.group);
-  $("#toolView").dataset.group=group.id;$("#railTitle").textContent=group.label;
+  $("#toolView").dataset.group=group.id;$("#railTitle").innerHTML=icon(group.icon)+"<span>"+group.label+"</span>";
   $("#railList").innerHTML=group.ids.map(other=>`<a class="rail-link" href="#${other}" data-tool="${other}"${other===cardOf(id)?' aria-current="true"':""}>${badge(TOOLS[other].cardIcon||TOOLS[other].icon)}<span>${TOOLS[other].name}</span></a>`).join("");
   $("#toolTitle").textContent=tool.title;
   $("#headerIcon").innerHTML=icon(tool.family?.icon||tool.icon);$("#dropTitle").textContent=tool.drop||(tool.multiple?"Drop your files here":"Drop your document here");
-  $("#dropFormats").innerHTML=tool.formats.split(", ").map(format=>`<span>${format}</span>`).join("");$("#runButton").textContent=tool.action;
-  $("#chooseFiles").textContent=tool.multiple?"Choose files":"Choose file";
+  $("#dropFormats").innerHTML=tool.formats.split(", ").map(format=>`<span>${format}</span>`).join("");$("#runButton").innerHTML=icon("nib")+`<span>${tool.action}</span>`;
+  $("#chooseFiles").innerHTML=icon("folder")+`<span>${tool.multiple?"Choose files":"Choose file"}</span>`;
   fileInput.accept=tool.accept;fileInput.multiple=Boolean(tool.multiple);
   const options=$("#toolOptions");options.hidden=!tool.options&&!tool.fields;
   if(tool.fields)renderFields(tool);
@@ -4756,7 +4777,7 @@ function route(){
   if(open&&wasHome)homeScroll=scrollY;
   if(open&&id!==currentTool)setTool(id);
   $("#home").hidden=open;$("#toolView").hidden=!open;
-  document.title=open?`${TOOLS[id].title} — Qilvestoir`:"Qilvestoir — Same words. New clothes.";
+  document.title=open?`${TOOLS[id].title} — Qilvestoir`:"Qilvestoir — Never leaves the room.";
   if(open){
     search.value="";filterTools();scrollTo(0,0);
     const current=$("#railList [aria-current]");$("#railList").scrollLeft=current.offsetLeft-$("#railList").offsetLeft-8;
@@ -4815,7 +4836,7 @@ function addFiles(incoming){
   const total=files.reduce((sum,file)=>sum+file.size,0);
   const media=isMedia(tool)||(currentTool==="anyAny"&&files.length>0&&(["video","audio"].includes(fileKind(files[0].name))&&files.every(file=>fileKind(file.name)===fileKind(files[0].name))));
   if(total>(media?MAX_MEDIA:MAX_UPLOAD)){files=[];setStatus(`Uploads are limited to ${media?"10 GB":"5 GB"}.`,"error")}
-  else if(rejected.length)setStatus(`Can't use ${rejected.join(", ")}.`,"error");
+  else if(rejected.length)setStatus(`The ink smudged. That format isn't supported yet. (${rejected.join(", ")})`,"error");
   else setStatus();renderFiles();
 }
 function renderFiles(){
@@ -4877,7 +4898,7 @@ async function runMediaJob(url,headers,file){
       let status;
       try{
         const response=await fetch(`api/jobs/${job}`,{signal,cache:"no-store"});status=await response.json();
-        if(!response.ok)throw Object.assign(new Error(status.error||"The conversion failed."),{final:true});
+        if(!response.ok)throw Object.assign(new Error(status.error||"The ink smudged. The transcription failed."),{final:true});
         failures=0;
       }catch(error){
         if(error.final||error.name==="AbortError"||++failures>10)throw error;  // ride out short network drops
@@ -4885,7 +4906,7 @@ async function runMediaJob(url,headers,file){
       }
       if(status.state==="error")throw new Error(status.error);
       if(status.state==="done")return {...status,job};
-      setProgress(status.state==="queued"?"Waiting for another conversion…":"Converting…",status.state==="running"?status.progress:null);
+      setProgress(status.state==="queued"?"Waiting for the scribe…":"Transcribing…",status.state==="running"?status.progress:null);
       await new Promise(done=>setTimeout(done,1000));
     }
   }finally{signal.removeEventListener("abort",cancel)}
@@ -4906,7 +4927,7 @@ function watchLine(name){
   const timer=setInterval(async()=>{
     try{
       const {position}=await (await fetch(`api/line/${name}`,{cache:"no-store"})).json();
-      if(!stopped&&position!==null)setProgress(position?`Waiting in line: you are number ${position}`:"Uploading and converting…",null);
+      if(!stopped&&position!==null)setProgress(position?`Waiting in line: you are number ${position}`:"Uploading and transcribing…",null);
     }catch(error){}
   },1500);
   return ()=>{stopped=true;clearInterval(timer)};
@@ -4922,8 +4943,8 @@ async function request(url,options){
   try{response=await fetch(url,{...options,signal:controller?.signal})}finally{unwatch()}
   const type=response.headers.get("content-type")||"";
   // a converted .json file also has a JSON type; only replies without a file name are messages
-  if(type.includes("json")&&!response.headers.get("X-Filename")){const payload=await response.json();if(!response.ok||payload.error)throw new Error(payload.error||"The conversion failed.");return payload}
-  if(!response.ok)throw new Error("The conversion failed. Please try again.");return response;
+  if(type.includes("json")&&!response.headers.get("X-Filename")){const payload=await response.json();if(!response.ok||payload.error)throw new Error(payload.error||"The ink smudged. The transcription failed.");return payload}
+  if(!response.ok)throw new Error("The ink smudged. The transcription failed. Please try again.");return response;
 }
 function animateResult(card){
   if(document.body.dataset.input==="keyboard"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -4998,7 +5019,7 @@ async function runTool(choice){
   if((tool.options==="pages"||tool.options==="reorder")&&!$("#pages").value.trim()){setStatus(tool.options==="reorder"?"Enter every page in the new order, such as 3,1,2.":"Enter the pages you want to use, such as 1-3,5.","error");$("#pages").focus();return}
   if(tool.options==="watermark"&&!$("#watermark").value.trim()){setStatus("Enter watermark text.","error");$("#watermark").focus();return}
   const sourceFiles=[...files],sourceName=sourceFiles[0]?.name||"document";
-  const operation=beginBusy("Converting…");
+  const operation=beginBusy("Transcribing…");
   try{
     if(tool.local){
       await openArchive(sourceFiles[0],$("#field0")?.value||"",operation);
@@ -5045,11 +5066,11 @@ async function runTool(choice){
       if(isMedia(tool)){const status=await runMediaJob(tool.endpoint,headers,sourceFiles[0]);if(operation===operationId)showJobResult(status);return}
       await sendForFile(operation,tool.endpoint||endpoints[currentTool],{method:"POST",headers,body},sourceName);
     }
-  }catch(error){if(operation===operationId&&error.name!=="AbortError")setStatus(error.message||"The conversion failed.","error")}
+  }catch(error){if(operation===operationId&&error.name!=="AbortError")setStatus(error.message||"The ink smudged. The transcription failed.","error")}
   finally{endBusy(operation)}
 }
 async function downloadTable(){
-  if(busy)return;const operation=beginBusy("Preparing output…",true);
+  if(busy)return;const operation=beginBusy("Preparing your fair copy…",true);
   try{const response=await request("api/xlsx",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(collect())});if(operation!==operationId)return;const blob=await response.blob();if(operation!==operationId)return;const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=`${tableSource}.xlsx`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
   catch(error){if(operation===operationId&&error.name!=="AbortError")setStatus(error.message,"error")}finally{endBusy(operation)}
 }
@@ -5074,12 +5095,12 @@ fileInput.onchange=()=>{addFiles(fileInput.files);fileInput.value=""};
 let dragDepth=0;dropzone.addEventListener("dragenter",event=>{event.preventDefault();dragDepth++;dropzone.classList.add("over")});dropzone.addEventListener("dragover",event=>event.preventDefault());dropzone.addEventListener("dragleave",()=>{dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)dropzone.classList.remove("over")});dropzone.addEventListener("drop",event=>{event.preventDefault();dragDepth=0;dropzone.classList.remove("over");addFiles(event.dataTransfer.files)});
 const appEvents=new EventSource("api/events");
 async function quitApp(){
-  if(busy){setStatus("Finish or cancel the current conversion before quitting.","error");return}
+  if(busy){setStatus("Finish or cancel the current transcription before quitting.","error");return}
   if(!confirm("Quit Qilvestoir?"))return;
   $("#quitButton").disabled=true;
   try{await fetch("api/quit",{method:"POST",headers:{"X-Qilvestoir-Quit":"1"}})}catch(e){}
   appEvents.close();
-  document.body.innerHTML='<main class="closed-card"><h1>Lamp out.</h1><p>Qilvestoir has stopped. You can close this tab.</p></main>';
+  document.body.innerHTML='<main class="closed-card"><h1>Lamp out.</h1><p>Nothing was kept. Qilvestoir has stopped, so you can close this tab.</p></main>';
 }
 $("#runButton").onclick=()=>runTool();$("#cancelButton").onclick=()=>controller?.abort();$("#startOverTable").onclick=resetWorkspace;$("#startOverFile").onclick=resetWorkspace;$("#downloadTable").onclick=downloadTable;$("#aiButton").onclick=rereadWithAi;$("#quitButton").onclick=quitApp;
 const homeDrop=$("#homeDrop"),homeInput=$("#homeInput");
@@ -5578,7 +5599,7 @@ def main():
         return
     load_jobs()  # only after the port is ours, so a second launch cannot delete a live one's files
     start_job_cleaner()
-    print(f"Qilvestoir is running at {url}  (Ctrl+C to stop)")
+    print(f"Lamp lit. Qilvestoir is running at {url}  (Ctrl+C to stop)")
     if os.environ.get("QILVESTOIR_NO_BROWSER") != "1":
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:
@@ -5589,7 +5610,7 @@ def main():
         cancel_active_jobs()
         srv.stop()
         srv.server_close()
-    print("Qilvestoir stopped. Video and audio results are kept for two days.")
+    print("Lamp out. Video and audio fair copies are kept for two days.")
 
 
 class SavedConnection:
