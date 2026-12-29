@@ -10,9 +10,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # libgl1/libglib2.0-0: opencv behind rapidocr-onnxruntime; libgomp1: onnxruntime;
 # fonts-dejavu-core/extra: reportlab/pdf2docx text output, including italics.
 # fonts-wqy-zenhei: Chinese, Japanese and Korean text.
+# libreoffice-*: PowerPoint, old Office and OpenDocument files.
+# fonts-liberation: same letter widths as Arial, Times New Roman and Courier New.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       libgl1 libglib2.0-0 libgomp1 fonts-dejavu-core fonts-dejavu-extra fonts-wqy-zenhei \
+      libreoffice-writer libreoffice-calc libreoffice-impress fonts-liberation \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

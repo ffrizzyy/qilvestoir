@@ -2,6 +2,7 @@ import csv
 import http.client
 import io
 import json
+import signal
 import threading
 import time
 import os
@@ -80,6 +81,10 @@ def multipart_body(files):
         ])
     chunks.append(f"--{boundary}--\r\n".encode())
     return b"".join(chunks), f"multipart/form-data; boundary={boundary}"
+
+
+def die_like_out_of_memory(*_arguments):  # at module level so a new process can import it
+    os.kill(os.getpid(), signal.SIGKILL)
 
 
 class DateTests(unittest.TestCase):
@@ -542,6 +547,17 @@ class ExpandedConverterTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "later than start"):
             app.trim_audio(wav, "a.wav", "5", "2")
 
+    def test_ogg_works_for_low_quality_mono_recordings(self):
+        sound = io.BytesIO()
+        with wave.open(sound, "wb") as handle:
+            handle.setnchannels(1)
+            handle.setsampwidth(2)
+            handle.setframerate(8000)
+            handle.writeframes(bytes(16000))
+        for bitrate in ("96", "128", "192", "256", "320"):
+            with self.subTest(bitrate=bitrate):
+                self.assertTrue(app.convert_audio(sound.getvalue(), "memo.wav", "ogg", bitrate)[0].startswith(b"OggS"))
+
     def test_media_upload_cannot_pull_in_other_files(self):
         playlist = b"#EXTM3U\n#EXT-X-TARGETDURATION:5\n#EXTINF:5,\nfile:///etc/passwd\n#EXT-X-ENDLIST\n"
         concat = b"ffconcat version 1.0\nfile '/etc/passwd'\n"
@@ -855,28 +871,43 @@ class HttpTests(unittest.TestCase):
 
         self.assertEqual(response.status, 200)
         self.assertIn("Qilvestoir", body)
-        self.assertIn("Same words. New clothes.", body)
-        self.assertIn("<strong>Private</strong>", body)
-        self.assertNotIn("no upload", body)
-        self.assertIn("From PDF", body)
+        self.assertNotIn("Any format in", body)
+        self.assertIn("Local only - no upload", body)
+        self.assertIn("Lay your document on the desk", body)
+        self.assertNotIn("Same words. New clothes.", body)
+        self.assertIn("Fair copies", body)
+        self.assertIn("Transcribing…", body)
+        self.assertIn("Done. Your copy is on the desk.", body)
+        self.assertIn("The ink smudged. That format isn't supported yet.", body)
+        self.assertIn("Lamp out.", body)
+        self.assertNotIn("No fee for the scribe", body)
+        self.assertNotIn("Then pick what to turn it into", body)
+        self.assertIn('label:"Protect"', body)
         self.assertIn("PDF to PowerPoint", body)
-        self.assertIn("Other formats", body)
-        self.assertIn("HTML to PDF", body)
+        self.assertIn("Text to QR", body)
         self.assertIn("Reorder PDF Pages", body)
         self.assertIn('id="toolSearch"', body)
-        self.assertIn('id="toolCount">46<', body)
         self.assertIn('<meta name="color-scheme" content="light dark">', body)
         self.assertIn('id="themeToggle"', body)
         self.assertIn('id="quitButton"', body)
-        self.assertIn("/api/quit", body)
-        self.assertIn("/api/events", body)
+        self.assertIn('"api/quit"', body)
+        self.assertIn('"api/events"', body)
+        # Relative, so the page also works under a path such as /qilvestoir/.
+        self.assertNotRegex(body, r"[\"'`]/api/")
         self.assertIn("new EventSource", body)
         self.assertIn("theme-changing", body)
         self.assertIn("--theme-duration", body)
         self.assertIn('html[data-theme="dark"]', body)
         self.assertIn("data:image/svg+xml;base64,", body)
-        self.assertIn("#f4ede0", body)
-        self.assertIn("#8c2f39", body)
+        self.assertIn("Never leaves the room.", body)
+        self.assertIn("#0e2b22", body)
+        self.assertIn("#4fd6a0", body)
+        self.assertIn("#f2f8f5", body)
+        self.assertIn("brand-svg-light", body)
+        self.assertIn("brand-svg-dark", body)
+        self.assertIn("::-webkit-scrollbar-thumb", body)
+        self.assertIn("scrollbar-color", body)
+        self.assertNotIn("gradient", body)
 
     def test_status_reports_local_models(self):
         with patch.object(app, "ollama_models", return_value=["qwen2.5:3b"]):
@@ -946,6 +977,120 @@ class HttpTests(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError) as rejected:
                 self._post("/api/video-mute", b"too large", {"X-Filename": "a.mp4"})
         self.assertEqual(rejected.exception.code, 413)
+
+    def test_form_uploads_keep_binary_content_and_names(self):
+        awkward = b"\r\n--\r\n\r\n\x00\xff\r\n--almost" * 3
+        body = (b'--XyZ\r\nContent-Disposition: form-data; name="files"; filename="r\xc3\xa9sum\xc3\xa9.bin"\r\n\r\n'
+                + awkward + b'\r\n--XyZ\r\nContent-Disposition: form-data; name="files"; filename="empty.txt"\r\n'
+                b"Content-Type: text/plain\r\n\r\n\r\n--XyZ--\r\n")
+        files = app.multipart_files(body, "multipart/form-data; boundary=XyZ")
+        self.assertEqual([data for _, data in files], [awkward, b""])
+        self.assertTrue(files[0][0].endswith(".bin"))
+        with self.assertRaisesRegex(RuntimeError, "could not be read"):
+            app.multipart_files(body[:-20], "multipart/form-data; boundary=XyZ")
+
+    def test_a_large_upload_waits_its_turn_then_goes_through(self):
+        original = app.LARGE_UPLOAD_BYTES
+        self.addCleanup(setattr, app, "LARGE_UPLOAD_BYTES", original)
+        app.LARGE_UPLOAD_BYTES = 10
+        ahead = [app.LARGE_UPLOADS.join(1) for _ in range(app.LARGE_UPLOADS_AT_ONCE)]
+        answers = []
+
+        def send():
+            try:
+                self._post("/api/merge-pdf", b"x" * 100, {})
+            except urllib.error.HTTPError as error:
+                answers.append(error.code)
+
+        sender = threading.Thread(target=send)
+        sender.start()
+        try:
+            sender.join(0.5)
+            self.assertEqual(answers, [])  # still in line
+        finally:
+            for ticket in ahead:
+                app.LARGE_UPLOADS.leave(ticket)
+        sender.join(5)
+        self.assertEqual(answers, [400])  # handled: this body is not a real upload
+
+    def test_the_line_lets_two_in_and_tells_the_rest_where_they_stand(self):
+        line, order, done = app.WaitingLine(2), [], threading.Event()
+        first, second = line.join(1, "one"), line.join(1, "two")
+        self.assertIsNone(line.join(0.05, "gave up"))
+
+        def wait(name):
+            ticket = line.join(5, name)
+            order.append(name)
+            done.wait(5)
+            line.leave(ticket)
+
+        waiting = []
+        for name in "abc":
+            waiting.append(threading.Thread(target=wait, args=(name,)))
+            waiting[-1].start()
+            while line.position(name) is None:
+                time.sleep(0.01)
+        self.assertEqual([line.position(name) for name in ("one", "two", "a", "b", "c")], [0, 0, 1, 2, 3])
+        self.assertIsNone(line.position("gave up"))
+        line.leave(first)
+        while not order:
+            time.sleep(0.01)
+        self.assertEqual([line.position(name) for name in "abc"], [0, 1, 2])
+        done.set()
+        line.leave(second)
+        for thread in waiting:
+            thread.join(5)
+        self.assertEqual(sorted(order), ["a", "b", "c"])
+        self.assertEqual(order[0], "a")
+
+    def test_a_huge_upload_runs_alone_and_keeps_its_turn(self):
+        line, order = app.WaitingLine(2), []
+        small = line.join(1, "small")
+        self.assertIsNone(line.join(0.05, "huge", takes=2))
+
+        def wait(name, takes):
+            ticket = line.join(5, name, takes)
+            order.append(name)
+            time.sleep(0.05)
+            line.leave(ticket)
+
+        huge = threading.Thread(target=wait, args=("huge", 2))
+        huge.start()
+        while line.position("huge") is None:
+            time.sleep(0.01)
+        later = threading.Thread(target=wait, args=("later", 1))
+        later.start()
+        while line.position("later") is None:
+            time.sleep(0.01)
+        # there is a free place, but nobody overtakes the huge one
+        self.assertEqual((line.position("small"), line.position("huge"), line.position("later")), (0, 1, 2))
+        line.leave(small)
+        huge.join(5)
+        later.join(5)
+        self.assertEqual(order, ["huge", "later"])
+
+    def test_the_page_can_ask_for_its_place_in_line(self):
+        ticket = app.LARGE_UPLOADS.join(1, "abc")
+        self.addCleanup(app.LARGE_UPLOADS.leave, ticket)
+        with urllib.request.urlopen(self.base_url + "/api/line/abc", timeout=5) as response:
+            self.assertEqual(response.read(), b'{"position": 0}')
+
+    @unittest.skipUnless(app.ISOLATE_CONVERSIONS, "separate processes are used on Linux only")
+    def test_big_uploads_are_converted_apart_and_a_killed_one_leaves_the_server_up(self):
+        for name in ("ISOLATE_BYTES", "CONVERSION_WORKER"):
+            self.addCleanup(setattr, app, name, getattr(app, name))
+        app.ISOLATE_BYTES = 10
+        request = urllib.request.Request(self.base_url + "/api/text-to-pdf", data=b"hello from a worker",
+                                         method="POST", headers={"X-Filename": "a.txt"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            self.assertTrue(response.read().startswith(b"%PDF"))
+
+        app.CONVERSION_WORKER = die_like_out_of_memory
+        with self.assertRaises(urllib.error.HTTPError) as failed:
+            self._post("/api/text-to-pdf", b"hello from a worker", {"X-Filename": "a.txt"})
+        self.assertEqual(failed.exception.code, 507)
+        with urllib.request.urlopen(self.base_url + "/", timeout=5) as response:
+            self.assertEqual(response.status, 200)
 
     def test_results_are_kept_two_days_across_restarts_then_deleted(self):
         _, started = self._post("/api/video-mute", b"junk", {"X-Filename": "a.mp4"})
@@ -1144,6 +1289,38 @@ class HttpTests(unittest.TestCase):
                 self.assertIn(content_type, headers["Content-Type"])
                 self.assertEqual(urllib.parse.unquote(headers["X-Filename"]), filename)
                 self.assertTrue(body)
+
+    def test_any_to_pdf_combines_mixed_files_in_order(self):
+        files = [("photo.png", make_png("red")), ("report.pdf", self.pdf_data), ("letter.docx", self.docx_data),
+                 ("book.xlsx", self.xlsx_data), ("rows.csv", b"a,b\n1,2\n"), ("notes.txt", b"hello"),
+                 ("readme.md", b"# Title"), ("page.html", b"<p>web</p>"), ("data.json", b'[{"a": 1}]')]
+        status, headers, body = self.post_multipart("/api/any-to-pdf", files)
+
+        self.assertEqual(status, 200)
+        self.assertEqual(urllib.parse.unquote(headers["X-Filename"]), "combined.pdf")
+        pages = PdfReader(io.BytesIO(body)).pages
+        self.assertGreaterEqual(len(pages), len(files))
+        self.assertIn("Alpha", pages[1].extract_text())
+
+    def test_any_to_jpg_and_png_make_one_picture_per_page(self):
+        status, headers, body = self.post_multipart("/api/any-to-jpg", [("notes.txt", b"hello")])
+        self.assertEqual((status, headers["Content-Type"]), (200, "image/jpeg"))
+        self.assertEqual(Image.open(io.BytesIO(body)).format, "JPEG")
+
+        status, headers, body = self.post_multipart(
+            "/api/any-to-png", [("same.docx", self.docx_data), ("same.png", make_png("blue"))])
+        self.assertEqual((status, headers["Content-Type"]), (200, "application/zip"))
+        with zipfile.ZipFile(io.BytesIO(body)) as archive:
+            names = archive.namelist()
+            self.assertEqual(len(set(names)), len(names))
+            self.assertGreaterEqual(len(names), 2)
+            for name in names:
+                self.assertEqual(Image.open(io.BytesIO(archive.read(name))).format, "PNG")
+
+    def test_any_to_pdf_refuses_unknown_files(self):
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            self.post_multipart("/api/any-to-pdf", [("program.exe", b"MZ")])
+        self.assertIn("program.exe", json.loads(caught.exception.read())["error"])
 
     def test_image_and_merge_multipart_endpoints(self):
         status, headers, body = self.post_multipart(
