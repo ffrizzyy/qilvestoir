@@ -4071,9 +4071,13 @@ html[data-theme="dark"] .theme-toggle .sun{opacity:1;transform:none}
 .page{max-width:1240px;margin:0 auto;padding:0 24px 56px}
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #home{max-width:960px;margin:0 auto;padding-top:22px}
-.drop-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(270px,46vh,420px);margin-bottom:14px;padding:30px 20px;border:2px dashed color-mix(in srgb,var(--g1) 55%,var(--line-strong));border-radius:var(--r-card);background:color-mix(in srgb,var(--g1) 6%,var(--surface));box-shadow:var(--shadow);text-align:center;cursor:pointer}
-.drop-hero.over{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--g1) 16%,var(--surface))}
-.drop-hero h2{font:600 24px/1.3 var(--display);letter-spacing:-.01em}
+.drop-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(290px,46vh,430px);margin-bottom:26px;padding:36px 20px;border:2px solid transparent;border-radius:var(--r-card);background:transparent;text-align:center;cursor:pointer;transition:background-color 180ms ease,border-color 180ms ease}
+.drop-hero.over{border-style:dashed;border-color:var(--accent);background:color-mix(in srgb,var(--g1) 7%,var(--surface))}
+.drop-hero .drop-icon{width:76px;height:76px;margin:0 0 20px}
+.drop-hero .drop-icon .icon{width:32px;height:32px}
+.drop-hero h2{margin-bottom:26px;font:600 clamp(24px,3vw,30px)/1.25 var(--display);letter-spacing:-.015em}
+.drop-hero .hero-choose{min-height:50px;padding:13px 28px;border-color:var(--line-strong);background:var(--surface);box-shadow:var(--shadow);font-size:14px}
+.drop-hero .hero-choose .icon{width:19px;height:19px}
 .choice-title{display:flex;align-items:center;gap:7px;width:100%;font-size:12px;font-weight:700;color:var(--muted)}
 .choice-title .icon{width:15px;height:15px}
 .choice-grid{display:flex;flex-wrap:wrap;gap:8px;width:100%}
@@ -4087,9 +4091,9 @@ html[data-theme="dark"] .theme-toggle .sun{opacity:1;transform:none}
 
 /* Home */
 /* with a group open, the drop box makes room for its tools */
-#home.has-open .drop-hero{min-height:0;padding:18px 20px}
+#home.has-open .drop-hero{min-height:0;padding:4px 20px 20px}
 #home.has-open .drop-hero .drop-icon{display:none}
-#home.has-open .drop-hero h2{margin-bottom:10px;font-size:19px}
+#home.has-open .drop-hero h2{margin-bottom:14px;font-size:20px}
 .group-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .group-card{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:11px;min-width:0;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r-pill);text-align:left;background:color-mix(in srgb,var(--g1) 7%,var(--surface));box-shadow:var(--shadow);color:var(--text)}
 .group-card strong{font:600 15px/1.3 var(--display)}
@@ -4357,7 +4361,7 @@ html.theme-changing,html.theme-changing *,html.theme-changing *::before,html.the
     <section class="drop-hero" id="homeDrop" data-group="any" aria-labelledby="homeDropTitle">
       <div class="drop-icon" aria-hidden="true"><svg class="icon"><use href="#i-upload"></use></svg></div>
       <h2 id="homeDropTitle">Lay your document on the desk</h2>
-      <button type="button" class="primary" id="homeChoose"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>Choose files</button>
+      <button type="button" class="secondary hero-choose" id="homeChoose"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>Choose files</button>
       <input id="homeInput" type="file" multiple hidden>
     </section>
     <div class="group-cards" id="groupCards" role="group" aria-label="Tool groups"></div>
