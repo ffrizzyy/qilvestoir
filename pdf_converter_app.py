@@ -53,7 +53,25 @@ PDF_MIME = "application/pdf"
 DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 PPTX_MIME = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-MAX_UPLOAD_BYTES = 5 * 1024 * 1024 * 1024
+def env_gb(name, default):
+    """A size limit named by the environment, in GB, as bytes; unset or blank means the default."""
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return int(default * 1024 ** 3)
+    try:
+        gigabytes = float(raw)
+    except ValueError:
+        raise SystemExit(f"{name} must be a number of GB, not {raw!r}.") from None
+    if not (0 < gigabytes and math.isfinite(gigabytes)):
+        raise SystemExit(f"{name} must be a positive number of GB.")
+    return int(gigabytes * 1024 ** 3)
+
+
+def gb_label(size):
+    return f"{size / 1024 ** 3:g} GB"
+
+
+MAX_UPLOAD_BYTES = env_gb("QILVESTOIR_MAX_UPLOAD_GB", 5)
 # These uploads are held in memory, so only a few of those bigger than this are handled at once.
 LARGE_UPLOAD_BYTES = 200 * 1024 * 1024
 LARGE_UPLOAD_WAIT_SECONDS = 60 * 60
@@ -113,7 +131,7 @@ class WaitingLine:
 
 
 LARGE_UPLOADS = WaitingLine(LARGE_UPLOADS_AT_ONCE)
-MAX_MEDIA_BYTES = 10 * 1024 * 1024 * 1024  # video and audio are streamed through disk, never held in memory
+MAX_MEDIA_BYTES = env_gb("QILVESTOIR_MAX_MEDIA_GB", 10)  # video and audio are streamed through disk, never held in memory
 MAX_SPREADSHEET_CELLS = 250_000
 
 # xhtml2pdf refuses local resources over 20 MB, and a 23 MB macOS font becomes a huge data URI
@@ -2863,7 +2881,7 @@ def create_job(size):
     if size <= 0:
         raise RequestError("This file is empty.")
     if size > MAX_MEDIA_BYTES:
-        raise RequestError("Video and audio uploads are limited to 10 GB.", 413)
+        raise RequestError(f"Video and audio uploads are limited to {gb_label(MAX_MEDIA_BYTES)}.", 413)
     JOB_ROOT.mkdir(parents=True, exist_ok=True)
     start_job_cleaner()
     with JOBS_LOCK:
@@ -4451,7 +4469,8 @@ const GROUPS=[
 ];
 const VIDEO_TYPES=".mp4,.mov,.mkv,.webm,.avi,.m4v,.mpg,.mpeg,.wmv,.flv,.3gp";
 const AUDIO_TYPES=".mp3,.m4a,.wav,.ogg,.opus,.flac,.aac,.wma,.aiff,.amr";
-const MAX_UPLOAD=5*1024*1024*1024,MAX_MEDIA=10*1024*1024*1024;
+const MAX_UPLOAD=__MAX_UPLOAD_BYTES__,MAX_MEDIA=__MAX_MEDIA_BYTES__;
+const gbLabel=bytes=>`${+(bytes/1073741824).toFixed(3)} GB`;
 const isMedia=tool=>/^\/api\/(video|audio)-/.test(tool.endpoint||"");
 const PICTURE_TYPES=".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.avif,.heic,.heif";
 const PICTURE_NAMES="PNG, JPG, WEBP, AVIF, HEIC, TIFF, BMP";
@@ -4839,7 +4858,7 @@ function addFiles(incoming){
   if(!tool.multiple&&files.length>1)files=[files[files.length-1]];
   const total=files.reduce((sum,file)=>sum+file.size,0);
   const media=isMedia(tool)||(currentTool==="anyAny"&&files.length>0&&(["video","audio"].includes(fileKind(files[0].name))&&files.every(file=>fileKind(file.name)===fileKind(files[0].name))));
-  if(total>(media?MAX_MEDIA:MAX_UPLOAD)){files=[];setStatus(`Uploads are limited to ${media?"10 GB":"5 GB"}.`,"error")}
+  if(total>(media?MAX_MEDIA:MAX_UPLOAD)){files=[];setStatus(`Uploads are limited to ${gbLabel(media?MAX_MEDIA:MAX_UPLOAD)}.`,"error")}
   else if(rejected.length)setStatus(`The ink smudged. That format isn't supported yet. (${rejected.join(", ")})`,"error");
   else setStatus();renderFiles();
 }
@@ -5206,7 +5225,7 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError as error:
             raise RequestError("Invalid upload size.") from error
         if length < 0 or length > MAX_UPLOAD_BYTES:
-            raise RequestError("Uploads are limited to 5 GB.", 413)
+            raise RequestError(f"Uploads are limited to {gb_label(MAX_UPLOAD_BYTES)}.", 413)
         usual = self.connection.gettimeout()
         self.connection.settimeout(UPLOAD_STALL_SECONDS)
         try:
@@ -5267,7 +5286,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/":
-            page = PAGE.replace('id="quitButton"', 'id="quitButton" hidden') if KEEP_ALIVE else PAGE
+            page = PAGE.replace("__MAX_UPLOAD_BYTES__", str(MAX_UPLOAD_BYTES)).replace("__MAX_MEDIA_BYTES__", str(MAX_MEDIA_BYTES))
+            if KEEP_ALIVE:
+                page = page.replace('id="quitButton"', 'id="quitButton" hidden')
             self._send(200, page.encode(), "text/html; charset=utf-8", {"Cache-Control": "no-store"})
         elif self.path.startswith("/api/jobs/"):
             self._job_get(self.path[len("/api/jobs/"):])
