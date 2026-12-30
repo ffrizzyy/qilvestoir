@@ -909,6 +909,27 @@ class HttpTests(unittest.TestCase):
         self.assertIn("scrollbar-color", body)
         self.assertNotIn("gradient", body)
 
+    def test_page_and_errors_follow_the_configured_caps(self):
+        with patch.object(app, "MAX_UPLOAD_BYTES", 123456789), patch.object(app, "MAX_MEDIA_BYTES", 987654321):
+            with urllib.request.urlopen(self.base_url, timeout=5) as response:
+                body = response.read().decode()
+        self.assertIn("const MAX_UPLOAD=123456789,MAX_MEDIA=987654321;", body)
+        self.assertNotIn("__MAX_", body)
+        with patch.object(app, "MAX_UPLOAD_BYTES", 4):
+            with self.assertRaises(urllib.error.HTTPError) as rejected:
+                self._post("/api/convert", b"too large", {"X-Filename": "a.pdf"})
+            self.assertEqual(rejected.exception.code, 413)
+            payload = json.load(rejected.exception)
+            rejected.exception.close()
+            self.assertIn(app.gb_label(4), payload["error"])
+        with patch.object(app, "MAX_MEDIA_BYTES", 4):
+            with self.assertRaises(urllib.error.HTTPError) as rejected:
+                self._post("/api/video-mute", b"too large", {"X-Filename": "a.mp4"})
+            self.assertEqual(rejected.exception.code, 413)
+            payload = json.load(rejected.exception)
+            rejected.exception.close()
+            self.assertIn(app.gb_label(4), payload["error"])
+
     def test_status_reports_local_models(self):
         with patch.object(app, "ollama_models", return_value=["qwen2.5:3b"]):
             with urllib.request.urlopen(self.base_url + "/api/status", timeout=5) as response:
@@ -1480,6 +1501,24 @@ class HttpTests(unittest.TestCase):
         payload = json.load(raised.exception)
         raised.exception.close()
         self.assertIn("error", payload)
+
+
+class UploadCapTests(unittest.TestCase):
+    def test_caps_are_read_from_the_environment_in_gb(self):
+        with patch.dict(os.environ, {"QILVESTOIR_MAX_UPLOAD_GB": "2.5", "QILVESTOIR_MAX_MEDIA_GB": "20"}):
+            self.assertEqual(app.env_gb("QILVESTOIR_MAX_UPLOAD_GB", 5), int(2.5 * 1024 ** 3))
+            self.assertEqual(app.env_gb("QILVESTOIR_MAX_MEDIA_GB", 10), 20 * 1024 ** 3)
+        with patch.dict(os.environ, {"QILVESTOIR_MAX_UPLOAD_GB": "  "}):
+            self.assertEqual(app.env_gb("QILVESTOIR_MAX_UPLOAD_GB", 5), 5 * 1024 ** 3)
+        for bad in ("lots", "0", "-3", "nan", "inf"):
+            with patch.dict(os.environ, {"QILVESTOIR_MAX_UPLOAD_GB": bad}):
+                with self.assertRaises(SystemExit):
+                    app.env_gb("QILVESTOIR_MAX_UPLOAD_GB", 5)
+
+    def test_gb_label_reads_plainly(self):
+        self.assertEqual(app.gb_label(5 * 1024 ** 3), "5 GB")
+        self.assertEqual(app.gb_label(int(0.5 * 1024 ** 3)), "0.5 GB")
+        self.assertEqual(app.gb_label(int(12.5 * 1024 ** 3)), "12.5 GB")
 
 
 if __name__ == "__main__":

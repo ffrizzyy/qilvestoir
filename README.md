@@ -86,14 +86,14 @@ Extras:
 - **Optional offline AI re-read** — if an Ollama instance is reachable, a small model can re-read messy files. Nothing is sent to the cloud.
 - **Honest notes** — every conversion tells you which method was used and what to double-check.
 - **One page** — a drop box and five color-coded group cards that open one group of tools at a time, search, a focused view per tool, pale-paper light and pine dark themes, a remembered theme switch, keyboard navigation, reduced-motion support, and responsive layouts.
-- **Video and audio** use the FFmpeg binary bundled by `imageio-ffmpeg` (GPL). Files up to 10 GB are streamed to disk and converted in the background with progress and cancel. Two jobs run at a time. The upload is deleted once converted. The result is kept for 2 days, listed under **Fair copies** in the browser that made it, then deleted; kept results plus uploads in flight are capped at 50 GB (`QILVESTOIR_STORAGE_GB`).
+- **Video and audio** use the FFmpeg binary bundled by `imageio-ffmpeg` (GPL). Files up to 10 GB (`QILVESTOIR_MAX_MEDIA_GB`) are streamed to disk and converted in the background with progress and cancel. Two jobs run at a time. The upload is deleted once converted. The result is kept for 2 days, listed under **Fair copies** in the browser that made it, then deleted; kept results plus uploads in flight are capped at 50 GB (`QILVESTOIR_STORAGE_GB`).
 - **Target size** — pick a preset or type a number of MB. PDFs and pictures that cannot get that small are made as small as possible and say so; a video too long for the size is refused. A target for pictures can lower their dimensions as well as their quality.
 - **Office compression** shrinks the JPG and PNG pictures inside `.docx`, `.pptx` and `.xlsx`; text and layout are left alone.
 - **Passwords** — locked ZIPs use AES (Windows Explorer cannot open these; use 7-Zip or similar). Locked 7z files also hide the file names. Uses `pyzipper` (MIT) and `py7zr` (LGPL).
 - **PowerPoint, old Office and OpenDocument files** (`.pptx`, `.ppt`, `.doc`, `.xls`, `.odt`, `.ods`, `.odp`, `.rtf`) are converted by LibreOffice. The Docker image includes it; without Docker, install LibreOffice yourself. Macros and linked content are turned off.
 - **Quit when you are done** — closing the last app tab stops the local server after a 2-second grace period for refreshes; the **Quit** button does it immediately.
 
-Uploads are limited to 5 GB (video and audio: 10 GB, if the disk has room for twice the file). Documents and pictures are converted in memory, so a very large one can still fail; uploads over 200 MB are handled two at a time (over 2 GB, alone) while the rest wait in a line that shows their position. On Linux, uploads over 20 MB are converted in a separate process, so running out of memory fails that one conversion and leaves the app running. Spreadsheet imports and exports are limited to 250,000 cells per worksheet.
+Uploads are limited to 5 GB (`QILVESTOIR_MAX_UPLOAD_GB`) and video and audio to 10 GB (`QILVESTOIR_MAX_MEDIA_GB`), if the disk has room for twice the file. Documents and pictures are converted in memory, so a very large one can still fail; uploads over 200 MB are handled two at a time (over 2 GB, alone) while the rest wait in a line that shows their position. On Linux, uploads over 20 MB are converted in a separate process, so running out of memory fails that one conversion and leaves the app running. Spreadsheet imports and exports are limited to 250,000 cells per worksheet.
 
 ---
 
@@ -128,6 +128,8 @@ docker compose up -d web
 | `QILVESTOIR_NO_BROWSER` | unset | `1` stops the app trying to open a browser. |
 | `QILVESTOIR_KEEP_ALIVE` | unset | `1` disables the "stop when the last tab closes" behavior and the browser **Quit** button (servers). |
 | `QILVESTOIR_STORAGE_GB` | `50` | Ceiling for kept video/audio results plus uploads in flight. |
+| `QILVESTOIR_MAX_UPLOAD_GB` | `5` | Largest document or picture upload per request, in GB (fractions allowed). Very large documents convert in memory, so raise this only where the RAM can take it. |
+| `QILVESTOIR_MAX_MEDIA_GB` | `10` | Largest video or audio upload per request, in GB (fractions allowed). Media is streamed to disk, so twice the file size must be free. |
 | `OLLAMA_HOST` | `http://127.0.0.1:11434` | Ollama base URL for the optional AI re-read. |
 
 `TMPDIR` points at `/data/tmp` in the container; that path is the named volume.
@@ -170,6 +172,7 @@ Then open <http://127.0.0.1:8765>. Close the last app tab, use **Quit**, or pres
 
 ### Requirements
 
+- **Device:** 64-bit Windows 10/11 or an Apple Silicon Mac for the packaged builds. 4 GB RAM and 2 GB free disk handle everyday files; the app idles around 100 MB. Documents convert in memory, so budget roughly twice the file size in free RAM (and twice the file size in free disk for video and audio jobs).
 - **Python 3.10–3.12** recommended. OCR wheels are not available for every newer Python release.
 - **Required:** `pdfplumber`, `openpyxl`, `python-docx`, `python-pptx`, `reportlab`, `img2pdf`, `Pillow`, `pypdfium2`, `pypdf`, `markdown`, `xhtml2pdf`, `arabic-reshaper`, `python-bidi`, `imageio-ffmpeg`, `pillow-heif` (HEIC photos), `qrcode` (QR codes), `pyzipper` and `py7zr` (password-protected ZIP and 7z archives).
 - **Optional:** `pdf2docx` (best Word layout), `rapidocr-onnxruntime` (scans and photos), LibreOffice (PowerPoint, old Office, OpenDocument and EPUB conversions).
@@ -286,7 +289,7 @@ The UI is a single HTML page, but the endpoints are usable on their own:
 | `GET` | `/api/events` | Server-sent events the page uses to stop the app when its last tab closes. |
 | `POST` | `/api/quit` | Stop the app. Requires `X-Qilvestoir-Quit: 1`; refused when `QILVESTOIR_KEEP_ALIVE=1`. |
 
-Single-file routes accept the original file bytes with an `X-Filename` header. Multipart routes use the `files` form field. Image/PDF upload limits are 5 GB (video and audio 10 GB), and spreadsheet worksheets are limited to 250,000 cells. Generated downloads include a URL-encoded `X-Filename` response header plus `X-Method`, `X-Pages`, or `X-Rows` when applicable.
+Single-file routes accept the original file bytes with an `X-Filename` header. Multipart routes use the `files` form field. Image/PDF upload limits default to 5 GB (`QILVESTOIR_MAX_UPLOAD_GB`) and video and audio to 10 GB (`QILVESTOIR_MAX_MEDIA_GB`); the upload-size error and the browser-side check use the same configured values. Spreadsheet worksheets are limited to 250,000 cells. Generated downloads include a URL-encoded `X-Filename` response header plus `X-Method`, `X-Pages`, or `X-Rows` when applicable.
 
 ---
 
