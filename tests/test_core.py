@@ -3,8 +3,10 @@ import http.client
 import io
 import json
 import signal
+import sys
 import threading
 import time
+import types
 import os
 import unicodedata
 import wave
@@ -1519,6 +1521,29 @@ class UploadCapTests(unittest.TestCase):
         self.assertEqual(app.gb_label(5 * 1024 ** 3), "5 GB")
         self.assertEqual(app.gb_label(int(0.5 * 1024 ** 3)), "0.5 GB")
         self.assertEqual(app.gb_label(int(12.5 * 1024 ** 3)), "12.5 GB")
+
+
+class SplashTests(unittest.TestCase):
+    def test_close_splash_is_a_no_op_without_a_splash_build(self):
+        app.close_splash()
+
+    def test_close_splash_closes_the_packaged_splash(self):
+        closed = []
+        fake = types.ModuleType("pyi_splash")
+        fake.close = lambda: closed.append(True)
+        with patch.dict(sys.modules, {"pyi_splash": fake}):
+            app.close_splash()
+        self.assertEqual(closed, [True])
+
+    def test_close_splash_survives_a_splash_that_is_already_gone(self):
+        fake = types.ModuleType("pyi_splash")
+
+        def broken_close():
+            raise RuntimeError("splash already closed")
+
+        fake.close = broken_close
+        with patch.dict(sys.modules, {"pyi_splash": fake}):
+            app.close_splash()
 
 
 if __name__ == "__main__":
