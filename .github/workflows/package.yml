@@ -25,7 +25,7 @@ jobs:
         include:
           - os: windows-latest
             artifact: Qilvestoir-windows
-            path: dist/Qilvestoir.exe
+            path: dist/Qilvestoir-windows.zip
           - os: macos-latest
             artifact: Qilvestoir-macos-apple-silicon
             path: dist/Qilvestoir-macOS-apple-silicon.dmg
@@ -53,6 +53,10 @@ jobs:
 
       - name: Smoke test package
         run: python packaging/smoke_test.py
+
+      - name: Create Windows archive
+        if: runner.os == 'Windows'
+        run: Compress-Archive -Path dist/Qilvestoir -DestinationPath dist/Qilvestoir-windows.zip
 
       - name: Create macOS disk image
         if: runner.os == 'macOS'
