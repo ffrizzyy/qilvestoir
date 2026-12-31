@@ -32,29 +32,30 @@ a = Analysis(
 )
 pyz = PYZ(a.pure)
 
+# An onedir bundle, so the app starts without unpacking itself into a temp folder on every launch.
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name="Qilvestoir",
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=False,
+    console=False,
+    icon=str(icon) if icon else None,
+)
+collection = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=False,
+    name="Qilvestoir",
+)
+
 if sys.platform == "darwin":
-    # A onedir bundle inside the .app, so the app starts without unpacking itself into a temp folder each launch.
-    exe = EXE(
-        pyz,
-        a.scripts,
-        [],
-        exclude_binaries=True,
-        name="Qilvestoir",
-        debug=False,
-        bootloader_ignore_signals=False,
-        strip=False,
-        upx=False,
-        console=False,
-        icon=str(icon),
-    )
-    collection = COLLECT(
-        exe,
-        a.binaries,
-        a.datas,
-        strip=False,
-        upx=False,
-        name="Qilvestoir",
-    )
     BUNDLE(
         collection,
         name="Qilvestoir.app",
@@ -68,29 +69,4 @@ if sys.platform == "darwin":
             "NSHighResolutionCapable": True,
             "NSPrincipalClass": "NSApplication",
         },
-    )
-else:
-    # A onefile exe unpacks itself on every launch; a splash screen gives immediate feedback while it does.
-    splash = Splash(
-        str(root / "assets" / "splash.png"),
-        binaries=a.binaries,
-        datas=a.datas,
-        text_pos=None,
-        always_on_top=True,
-    )
-    exe = EXE(
-        pyz,
-        a.scripts,
-        splash,
-        splash.binaries,
-        a.binaries,
-        a.datas,
-        [],
-        name="Qilvestoir",
-        debug=False,
-        bootloader_ignore_signals=False,
-        strip=False,
-        upx=False,
-        console=False,
-        icon=str(icon) if icon else None,
     )

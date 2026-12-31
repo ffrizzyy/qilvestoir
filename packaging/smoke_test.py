@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 root = Path(__file__).resolve().parent.parent
 if sys.platform == "win32":
-    executable = root / "dist" / "Qilvestoir.exe"
+    executable = root / "dist" / "Qilvestoir" / "Qilvestoir.exe"
 else:
     executable = root / "dist" / "Qilvestoir.app" / "Contents" / "MacOS" / "Qilvestoir"
 
