@@ -188,6 +188,8 @@ pyinstaller --noconfirm packaging/qilvestoir.spec
 
 Windows produces `dist/Qilvestoir.exe`; macOS produces `dist/Qilvestoir.app`. The **Package** GitHub Actions workflow builds both platforms on pushes of `v*` tags, pull requests, or a manual run, and wraps the macOS app in a DMG. A quick smoke test lives in `packaging/smoke_test.py` and runs against the built binary.
 
+The Windows build is a single-file executable, so it unpacks itself into a temporary folder on every launch; `assets/splash.png` is shown while that happens and closes as the page opens. The macOS app is a onedir bundle (`Contents/MacOS` plus `Contents/Frameworks`), so it starts without unpacking.
+
 ---
 
 ## How it works
@@ -333,6 +335,7 @@ The CI workflow runs the suite on Linux for Python 3.10–3.12 and on Windows fo
 | PowerPoint is large | Each PDF page is stored as a high-resolution slide image; use smaller PDFs when possible. |
 | Merge order is wrong | Use the up/down buttons beside each selected PDF before merging. |
 | Port 8765 already in use | The app detects a running instance and just opens it. Otherwise set `PORT=9000` before starting. |
+| Opening the Windows app takes a few seconds | The single-file `.exe` unpacks itself on every launch; the splash screen shows until the page opens, and a fresh download may first be scanned by Windows Defender. The macOS `.app` starts without unpacking. |
 | Windows blocks the `.bat` | Run `python pdf_converter_app.py` from the project folder instead. |
 | Dates look swapped | Check the warning notes: `5/8/2026` is ambiguous. Tick/untick the date column or fix cells in the preview. |
 | Big file feels stuck | Scans and 300 dpi renders take time; the page shows progress text. Large OCR jobs can take a minute or more. Uploads over 200 MB may wait in a line that shows their position. |

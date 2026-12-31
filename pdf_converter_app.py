@@ -5609,6 +5609,16 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": friendly_error(error)}, 400)
 
 
+def close_splash():
+    """Dismiss the startup splash screen, when the packaged build has one."""
+    try:
+        import pyi_splash
+    except ImportError:
+        return
+    with contextlib.suppress(Exception):
+        pyi_splash.close()
+
+
 def main():
     try:
         import pdfplumber, openpyxl  # noqa
@@ -5619,6 +5629,7 @@ def main():
         srv = AppServer((HOST, PORT), Handler)  # 127.0.0.1 unless QILVESTOIR_HOST says otherwise
     except OSError:  # already running: just open the existing page
         print(f"Already running at {url}; opening it.")
+        close_splash()
         if os.environ.get("QILVESTOIR_NO_BROWSER") != "1":
             webbrowser.open(url)
         return
@@ -5626,7 +5637,12 @@ def main():
     start_job_cleaner()
     print(f"Lamp lit. Qilvestoir is running at {url}  (Ctrl+C to stop)")
     if os.environ.get("QILVESTOIR_NO_BROWSER") != "1":
-        threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+        def open_page():
+            close_splash()
+            webbrowser.open(url)
+        threading.Timer(0.8, open_page).start()
+    else:
+        close_splash()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
